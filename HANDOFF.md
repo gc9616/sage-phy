@@ -1,6 +1,6 @@
 # Handoff: project state as of Nov 29
 
-Read this first in a new session, together with `README.md` and `TESTING.md`.
+Read this first in a new session, together with `README.md`, `TESTING.md` and the proposal (`docs/proposal.pdf`).
 
 ## Project
 CS 6672 final project "Grounding SAGE's Physics". Plan runs Nov 22 to Dec 4. Config freeze is **Nov 30** (`configs/default.toml`).
