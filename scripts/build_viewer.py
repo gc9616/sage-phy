@@ -17,13 +17,12 @@ WEB = ROOT / "results/web"
 LIB = WEB / "lib"
 
 # our grounded-scene selection: (dropdown label, glb stem in results/web)
+# produced by scripts/build_viewer_glbs.py (real SAGE meshes, green manipulands / grey furniture)
 SCENES = [
-    ("Kitchen — clean (grounded)", "clean_scene"),
-    ("Dining — grounded", "dining_d106e755"),
-    ("Sideboard — grounded", "sideboard_afd3c670"),
-    ("Kitchen 2 — grounded", "kitchen_e5955e50"),
-    ("Cluttered display room — RAW (hazards red)", "cluttered_scene"),
-    ("Cluttered — after critic cull", "cluttered_culled"),
+    ("Dining table — grounded", "view_dining"),
+    ("Sideboard — grounded", "view_sideboard"),
+    ("Kitchen — grounded", "view_kitchen"),
+    ("Cup island — dense clutter", "view_cupisland"),
 ]
 
 
@@ -109,12 +108,12 @@ HTML = f"""<meta charset="utf-8">
   #hint{{position:fixed;bottom:12px;left:12px;z-index:10;color:#777;font-size:12px}}
 </style>
 <div id="nav"><b>SAGE manipulation-readiness</b>
-  <a href="viewer.html" class="on">Scene gallery</a><a href="physics.html">Physics demo</a></div>
+  <a href="results.html">Results</a><a href="wall.html">Instability wall</a><a href="viewer.html" class="on">Scene gallery</a></div>
 <div id="ui"><select id="scene"></select></div>
 <div id="legend">
-  <div><span class="sw" style="background:#5ac878"></span>usable manipuland</div>
-  <div><span class="sw" style="background:#e64646"></span>culled hazard (slides under real physics)</div>
+  <div><span class="sw" style="background:#5ac878"></span>graspable manipuland</div>
   <div><span class="sw" style="background:#9698a0"></span>furniture / fixture</div>
+  <div style="margin-top:4px;color:#889">grounded scenes · real SAGE meshes</div>
 </div>
 <div id="hint">drag to orbit · scroll to zoom · right-drag to pan</div>
 <script>{js('three.min.js')}</script>

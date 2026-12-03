@@ -1,71 +1,79 @@
-# Project direction and demo-day plan
+# Project findings and demo-day plan (final)
 
-## The reframe: static stability is the wrong bar for embodied AI
+## Thesis
+SAGE (CVPR 2026) generates simulation-ready indoor scenes cheaply and certifies them with a
+**static-stability critic** run under SAGE's own **non-physical** parameters (friction 1e20,
+damping 10, linear + angular velocity caps 0.5). That frozen physics is self-defeating:
 
-SAGE (CVPR 2026) shows that an LLM agent can generate simulation-ready indoor scenes **cheaply**
-and certifies them with a **static-stability critic** (reject an object that moves > 0.2 m or
-rotates > 8° in 120 steps). The cheap generation is the paper's contribution; the critic is its
-validation step — and the critic is the weak link.
+1. **It makes manipulation policies untrainable.** The velocity caps + damping starve the learning
+   signal (objects barely respond), and the angular cap makes whole task categories physically
+   impossible.
+2. **It masks real instability.** The same freezing lets the critic certify scenes whose objects
+   interpenetrate and would fall under realistic physics.
 
-SAGE's critic runs under SAGE's own **non-physical** parameters (friction 10²⁰, damping 10, a
-0.5 m/s velocity cap). That physics *freezes everything*, so the critic certifies scenes whose
-objects are interpenetrating their supports and overlapping each other — defects that only
-surface under realistic physics. We measured a "kitchen" scene where **all 19 manipulands were
-embedded in their supports**, yet it passed.
+**Our fix (cheap, drop-in):** cull the objects that fall/slide under real physics, then ground the
+parameters (lift the caps/damping, realistic friction). This makes scenes trainable.
 
-**Our thesis:** passing a static-stability critic is necessary but nowhere near sufficient for
-*manipulation-readiness*, and the gap is invisible because the critic uses non-physical physics.
-We define manipulation-readiness, show SAGE scenes fail it despite passing, and show that
-training a policy in an ungrounded scene **silently corrupts** what it learns — all with a
-critic + repair layer that costs **no API money** (SAGE pays to generate; our validation is free
-metadata + local simulation).
+## Results (what we proved)
 
-## What we build (reuses everything so far)
+**Policy learning (PPO, 3 seeds, abstract single-object MuJoCo env):** success rate, train × eval
+physics.
 
-1. **`sage_phy/critic.py` — manipulation-readiness criterion.** Two tiers:
-   - *metadata (free, CPU):* support-embedding, object–object overlap, ABO mass-plausibility
-     (promoted from `scripts/select_scenes.py`).
-   - *grounded-physics settle (local Isaac, free):* apply realistic params, step ~1 s, measure
-     drift / tilt / fall. This is the ground-truth manipulation-readiness signal.
-   Emits per-object pass/fail + reason — a drop-in shape for SAGE's critic. Compared against
-   SAGE's own verdict (its demo loader's stability ratio; 94.87% on the bad scene).
-2. **`sage_phy/repair.py` — re-seat + convergence.** Geometrically re-seat flagged objects (base
-   to support top; nudge out of overlap), then re-run the critic until defects → 0. Closes the
-   agentic loop: generate → critic → repair → re-critic.
-3. **`sage_phy/env.py` — a trainable environment.** Gym-style push-to-target over a grounded +
-   repaired scene (`reset`/`step`/`reward`), running on the analytic backend (fast training) and
-   the Isaac backend (rendered showcase). This is the "scenes you can train in" artifact.
+| task | train SAGE → eval real | train grounded → eval real |
+|---|---|---|
+| push (position) | **15% ± 4** | **79% ± 7**  (~5× better) |
+| tip-over (orientation) | **0% ± 0** (impossible) | **100% ± 0** |
 
-## Headline result: ungrounded scenes corrupt policy learning
+Tip-over is 0% under SAGE for *any* policy (random/scripted/trained): the 0.5 rad/s angular cap
+physically forbids the motion.
 
-Train a simple policy in an **ungrounded** (SAGE-physics) scene vs. a **grounded + repaired**
-scene; show the ungrounded-trained policy **fails under real physics** while the grounded one
-works. That is the project's teeth: generated training environments sabotage learned policies
-unless their physics is grounded.
+**Faithful Isaac Sim confirmation (not the proxy):**
+- Tip battery (12 efforts, 12 directions) on a real SAGE cup: max tilt **6°** under SAGE vs
+  **178°** grounded; 0/12 vs 11/12 reach the tip goal. Controller-independent.
+- SAGE's own critic (0.2 m / 8° over 120 steps, under capped physics) certifies objects that then
+  topple **46–60°** under real physics. The critic masks instability.
+- As shipped, a scene is frozen (1.9 cm max drift over 2 s); unpinned, 6/19 objects drift up to
+  64 cm — the catch-22, both sides.
 
-## Supporting evidence (already have the pieces)
+**Scaled instability (MuJoCo reconstruction, 54 scenes / 2853 objects):** 38% of objects
+fall/fly under real physics; median 40% per scene; 40/54 scenes have ≥25% unstable. (Box
+reconstruction over-penetrates → upper bound; Isaac is the faithful anchor above.)
 
-- **Audit:** readback confirms SAGE's non-physical parameters on real scenes.
-- **Grounding:** ABO mass + SceneSmith friction, cheap table lookups (no model calls).
-- **Scale:** run the critic over 50–100 scenes → aggregate "% SAGE passed that fail readiness."
-- **Manipulation works after repair:** the push primitive (validated, ~12.6 cm controlled slide)
-  is the manipulation-readiness test.
+**Scaled metadata (critic, 53 scenes / 3118 objects):** 48% of objects overlap a neighbour
+(box metric, over-reports), only ~2% are clean usable targets, 45% of scenes have zero usable.
 
-## Demo day (Thursday) — everything pre-rendered, no live-GPU risk
+## Demo-day website (3 pages, `results/web/`, self-contained, served on localhost)
+- **results.html** (home) — led by the **task battery**: which tasks survive SAGE's physics?
+  Translation (push trains 15%→79%; pick&place executes) survives; balance/orientation does not —
+  **stacking is fake-stable, tip-over impossible**. Two exhibits: (a) a 4-block tower takes an
+  identical nudge → SAGE tower stands (caps forbid the topple), grounded topples; (b) **arm_flip** —
+  the same scripted arm push on a tall object, SAGE leaves it upright / grounded topples it, framed as
+  the training blocker ("no successful demonstration can even be collected in SAGE"). Then the PPO
+  2×2 tables (quantitative backing), the usability arm clips (real SAGE shaker grasp + pick&place),
+  and instability stats. The old invisible-force PPO eval gifs were dropped as unintuitive.
+- **viewer.html** — interactive 3D gallery of the grounded scenes (real SAGE meshes, green
+  manipulands / grey furniture; drag to orbit, dropdown to switch).
+- **wall.html** — the 50-scene instability wall: each scene settled under real physics, SAGE
+  (objects fall) vs our fix (stable), side by side.
 
-- **Tier 1 (commit):** before/after critic+repair clip; the critic report across scenes
-  ("SAGE passed all; ours flags N"); the env with a scripted agent interacting.
-- **Tier 2 (headline, if time):** the policy-corruption result — reward curves (ungrounded vs
-  grounded) + a rendered rollout of each policy under real physics.
-- **Tier 3 (optional polish):** a self-contained three.js viewer (HTML) of a scene with a
-  recorded trajectory, to orbit/click through on a laptop with zero GPU.
+Nav links all three. The old cannon.js physics-toggle sandbox was dropped in favour of the viewer.
 
-The env runs on both backends, so we **train fast (analytic)** and **show pretty (Isaac)**, and
-render all clips the night before.
+**Why the task battery (the honest premise).** The flaw is not uniform across tasks, and saying so
+is more defensible than a blanket "SAGE is broken." Translation-only tasks tolerate SAGE's caps;
+tasks that need an object to rotate, balance, or settle do not — because the angular-velocity cap
+throttles exactly that motion. Stacking makes it visceral: SAGE certifies a tower that real physics
+collapses. (A true fix is better scenes; grounding the physics is the cheap drop-in that makes the
+existing ones usable.)
 
-## Deferred to the post-demo report
+## Honesty notes (stated on the site)
+- The PPO study uses an abstract single-object env to isolate the physics effect.
+- The scaled instability numbers use a MuJoCo box reconstruction that over-penetrates, so they
+  are an upper bound; Isaac Sim (faithful meshes) confirms the phenomenon.
+- The overlap metadata metric is box-based and over-reports; true interpenetration is lower.
 
-The full E1/E2 statistical sweeps (tolerance regions, transfer gap across 7 property sources with
-bootstrap CIs) and the lift primitive are deferred. A scoped transfer gap (shipped-tuned vs.
-grounded success, with CIs) and an optional learned manipulation-readiness predictor are the
-rigor pillars for the written report.
+## Deferred (beyond demo day)
+Textured web scenes; more PPO seeds; the full E1/E2 property-source sweeps and lift primitive for
+the written report. A dramatic raw-vs-fixed *arm* failure was ruled out as dishonest — grippable
+SAGE objects do not happen to sit next to unstable ones, so forcing the arm to fail would require
+culling stable objects. The task battery (stacking vs translation) carries that contrast honestly
+instead; the arm clips stand as proof of usability, not as a raw-vs-fixed comparison.

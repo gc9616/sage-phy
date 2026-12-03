@@ -27,17 +27,31 @@ HTML = f"""<meta charset="utf-8"><title>SAGE vs SAGE-phy — {len(gifs)} scenes<
   .card{{background:#181a22;border:1px solid #262833;border-radius:8px;overflow:hidden}}
   .card img{{width:100%;display:block}} .cap{{padding:6px 8px;font-size:11px;color:#8b8f9c;
     font-family:ui-monospace,monospace}}
+  .cond{{margin:10px 16px 0;background:#15161e;border:1px solid #262833;border-left:3px solid #3a4cff;
+    border-radius:8px;padding:12px 16px;max-width:1000px;font-size:13.5px;line-height:1.6;color:#b9bdc9}}
+  .cond b{{color:#dfe2ea}} .cond code{{color:#9fb7ff;font-family:ui-monospace,monospace;font-size:12.5px}}
 </style>
 <div id="nav"><b>SAGE manipulation-readiness</b>
-  <a href="viewer.html">Scene gallery</a><a href="physics.html">Physics demo</a>
+  <a href="results.html">Results</a><a href="viewer.html">Scene gallery</a>
   <a href="wall.html" class="on">Instability wall</a></div>
 <header>
-  <h1>SAGE vs SAGE-phy under real physics — {len(gifs)} scenes</h1>
+  <h1>Instability wall — what SAGE's frozen physics is hiding ({len(gifs)} scenes)</h1>
   <div class="sub">
-    <span class="key"><span class="sw" style="background:#8a2a2a"></span>SAGE (as generated): objects fall / go unstable under realistic physics</span>
-    <span class="key"><span class="sw" style="background:#2a7d4e"></span>SAGE-phy (our cull + grounding): stable, usable for manipulation</span>
+    <span class="key"><span class="sw" style="background:#8a2a2a"></span>SAGE as generated (full object set)</span>
+    <span class="key"><span class="sw" style="background:#2a7d4e"></span>SAGE-phy (critic-flagged objects removed)</span>
   </div>
-  <div class="sub" style="margin-top:6px">Each clip settles the scene under realistic physics. Left keeps SAGE's placement; right removes the objects our critic flags.</div>
+  <div class="cond">
+    <b>How to read this.</b> SAGE certifies every scene as statically stable — but that check runs under
+    SAGE's own <b>non-physical</b> physics (friction 10²⁰, damping 10, a 0.5&nbsp;m/s velocity cap) that
+    freezes everything in place. Here we drop that frozen physics and let each scene <b>settle under
+    ordinary, realistic physics</b> instead.<br>
+    <b>Controlled comparison:</b> both sides run the <b>exact same realistic physics</b> (uncapped,
+    light damping, ~1.6&nbsp;s settle; MuJoCo box reconstruction at SAGE's own layout positions). The
+    <b>only</b> difference is the object set — <b>left</b> keeps SAGE's full scene, <b>right</b> removes
+    the objects our critic flags (those that drift &gt;15&nbsp;cm once physics is real). So any motion you
+    see on the left is instability SAGE's static critic certified as fine; the right shows the scene our
+    critic hands back.
+  </div>
 </header>
 <div class="grid">
 {cards}

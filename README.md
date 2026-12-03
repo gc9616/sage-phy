@@ -109,23 +109,27 @@ useless for a clean push/lift. `scripts/select_scenes.py` scores support-embeddi
 object-object overlap and keeps graspable objects on open surfaces. See `report/` for the
 visual before/after.
 
-## Status
+## Results (see [docs/demo_plan.md](docs/demo_plan.md))
 
-- **Validated on Isaac Sim 5.0 (D3D12, headless):** G1 gate; Stage-1 readback audit
-  (confirms friction 10²⁰, damping 10, caps 0.5); F0 and push on selected objects; G3 (push
-  calibration runs end-to-end); 23/23 unit tests; G4 analytic gate.
-- **Audit finding reproduced on real data:** SAGE applies its non-physical parameters exactly
-  as the source claims.
-- **Pipeline bug found and fixed:** the Isaac backend assumed the rigid-body frame was the
-  object, but SAGE bakes geometry with an origin body frame — this made the pusher miss the
-  object and the reset fling it. Fixed by working in the geometry frame (`docs/isaac_setup.md`,
-  `report/`). Post-fix the push is physical (~12.6 cm controlled slide).
-- **Early evidence for the thesis:** of two objects that both pass the cheap metadata filter,
-  one is manipulation-ready (12/50 pushes in-band) and one is not (0/50) — metadata is necessary
-  but not sufficient, which is why the critic needs a grounded-physics tier.
-- **Next (per [docs/demo_plan.md](docs/demo_plan.md)):** `sage_phy/critic.py` (manipulation-
-  readiness), `repair.py` (re-seat + convergence), `env.py` (trainable push-to-target env), then
-  the policy-corruption headline. Full E1/E2 sweeps and lift are deferred to the report.
+**Headline (PPO, 3 seeds): grounding SAGE's physics makes scenes trainable.**
+- Push (position task): train-on-SAGE 15% vs train-on-grounded **79%** under real physics (~5×).
+- Tip-over (orientation task): **0% under SAGE for any policy** (the angular cap forbids it) vs
+  100% grounded.
+- Faithful Isaac confirms: tip battery 6° (SAGE) vs 178° (grounded); SAGE's critic certifies
+  objects that topple 46–60° under real physics; as-shipped scenes are frozen (1.9 cm drift)
+  but 6/19 objects fly up to 64 cm once unpinned.
+- Scaled: 38% of objects (54 scenes) fall under real physics; the fix culls them + grounds params.
+
+**Validated on Isaac Sim 5.0 (D3D12, headless):** G1 gate; Stage-1 readback audit (friction 10²⁰,
+damping 10, caps 0.5); push physical after the geometry-frame fix (`docs/isaac_setup.md`); 23 tests.
+
+**Demo-day website** (`results/web/`, 3 nav-linked self-contained pages): `results.html` (the
+task battery — translation tasks survive SAGE, stacking/tip-over do not — led by the stacking
+disturbance exhibit, plus the PPO tables, eval/arm videos, stats), `viewer.html` (interactive 3D
+gallery of the grounded scenes, real SAGE meshes), `wall.html` (50-scene instability wall).
+
+**Deferred to the report:** textured web scenes, a dramatic arm-in-full-scene failure, more PPO
+seeds, the full E1/E2 property-source sweeps and the lift primitive.
 
 ## Design notes
 

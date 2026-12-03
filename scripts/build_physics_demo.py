@@ -175,7 +175,7 @@ HTML = f"""<meta charset="utf-8"><title>SAGE vs grounded — interactive physics
   #hint{{position:fixed;bottom:12px;left:12px;z-index:10;color:#888;font-size:12px}}
 </style>
 <div id="nav"><b>SAGE manipulation-readiness</b>
-  <a href="viewer.html">Scene gallery</a><a href="physics.html" class="on">Physics demo</a></div>
+  <a href="results.html">Results</a><a href="wall.html">Instability wall</a><a href="physics.html" class="on">Physics demo</a></div>
 <div id="panel">
   <button id="toggle">Toggle: SAGE ⇄ Grounded</button>
   <button id="knock">Knock the objects</button>

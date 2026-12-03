@@ -91,7 +91,10 @@ def main():
         yaw = math.radians((o.get("rotation") or {}).get("z", 0.0))
         T = trimesh.transformations.rotation_matrix(yaw, [0, 0, 1])
         p = o.get("position", {})
-        T[:3, 3] = [p.get("x", 0.0), p.get("y", 0.0), p.get("z", 0.0)]
+        # +3mm z nudge for manipulands so they don't z-fight / visually sink into tabletops
+        # (positions are correct; this is purely to avoid coincident faces in the static render)
+        zlift = 0.003 if is_manipuland(o, by_sid) else 0.0
+        T[:3, 3] = [p.get("x", 0.0), p.get("y", 0.0), p.get("z", 0.0) + zlift]
         m.apply_transform(T)
         color = RED if sid in hi else (GREEN if is_manipuland(o, by_sid) else GREY)
         m.visual = trimesh.visual.ColorVisuals(

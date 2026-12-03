@@ -32,6 +32,9 @@ _XML = """
       <freejoint name="fj"/>
       <geom type="box" size="{hx} {hy} {hz}" mass="{mass}" rgba="0.35 0.65 0.45 1"/>
     </body>
+    <!-- goal marker (visual only); repositioned each reset -->
+    <site name="goal" pos="0 0 0.002" size="{goalsz} {goalsz} 0.002" type="cylinder"
+          rgba="1 0.65 0.1 0.6"/>
   </worldbody>
 </mujoco>
 """
@@ -58,8 +61,9 @@ class SagePolicyEnv(gym.Env):
         self.max_steps, self.goal_radius = max_steps, goal_radius
         self.hz = hz
         self.model = mujoco.MjModel.from_xml_string(
-            _XML.format(hx=hx, hy=hy, hz=hz, mass=mass))
+            _XML.format(hx=hx, hy=hy, hz=hz, mass=mass, goalsz=0.05))
         self.data = mujoco.MjData(self.model)
+        self._goal_sid = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_SITE, "goal")
         self.substeps = 12                      # sim steps per env step
         self.rng = np.random.default_rng(seed)
         # action: 2D horizontal force direction (scaled to `force`)
@@ -89,6 +93,7 @@ class SagePolicyEnv(gym.Env):
         mujoco.mj_forward(self.model, self.data)
         ang = self.rng.uniform(0, 2 * np.pi); r = self.rng.uniform(0.15, self.goal_radius)
         self.goal = np.array([r * np.cos(ang), r * np.sin(ang)])
+        self.model.site_pos[self._goal_sid][:2] = self.goal   # show the goal marker
         self.steps = 0
         return self._obs(), {}
 

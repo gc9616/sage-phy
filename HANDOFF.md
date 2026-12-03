@@ -63,46 +63,66 @@ checks: culls correctly / adds physics / usable. Dead ends we ruled out by testi
 friction (clamped), force-controlled push (object still moves), policy-corruption (push trains fine
 under both — the kinematic/force pusher always moves the object).
 
-## Demo (what we need) — interactive, browser-based
-Goal: a scene you can **explore with the mouse** (orbit/look around) and, as a stretch, **pick up /
-throw objects** — with toggles that make our findings hands-on: *SAGE physics* (objects frozen,
-can't be tipped — the angular cap) vs *grounded* (tip/throw freely), and *before/after cull*
-(hazard objects removed).
+## Demo-day website — BUILT (`results/web/`, served on localhost:8777)
+Self-contained pages (inlined three.js; no internet), nav-linked (Results · Scene gallery ·
+Instability wall). Serve with `cd results/web && python -m http.server 8777` (file:// is blocked by
+the browser automation tool).
+1. **results.html** (home) — led by the **task battery**: the honest framing that SAGE's frozen
+   physics is fine for *translation* tasks (push trains, pick&place executes) but breaks *balance/
+   orientation* tasks (stacking is fake-stable, tip-over impossible). Exhibits: **stack_demo.gif**
+   (four blocks + an identical nudge → SAGE tower stands, grounded topples) and the real-arm
+   training-blocker **arm_flip.gif** (same scripted arm push, SAGE leaves the object upright /
+   grounded topples it → "no successful demonstration can be collected in SAGE, so there is nothing
+   to train on"). Then the PPO 2×2 tables (the quantitative backing), the usability arm clips
+   (`arm_scene.gif` = grasping a real SAGE shaker, `arm_pick_place.gif`), and scaled instability
+   stats. Built by `rl/build_results_page.py`. The old invisible-force PPO eval gifs
+   (`eval_push.gif`, `eval_tip.gif`) were DROPPED from the page (user: unintuitive); the arm clips are
+   the embodied, visible version of the same results. `render_eval.py` still produces them if needed.
+2. **viewer.html** — interactive 3D gallery of the grounded scenes (real SAGE meshes, green
+   manipulands / grey furniture; drag to orbit, dropdown to switch). GLBs produced by
+   `scripts/build_viewer_glbs.py` (runs `scripts/export_glb.py` per scene in `.venv`), page by
+   `scripts/build_viewer.py`. The 3D scene-gallery was previously dropped for renders, then brought
+   back on request — it reads well with the real meshes.
+3. **wall.html** — the 50-scene instability wall: each scene settled under real physics, SAGE
+   (falls) vs our fix (stable), side by side. GIFs in `results/web/gifs/` (`rl/batch_render.py`);
+   page by `rl/build_gif_wall.py`.
+The old cannon.js **physics.html** sandbox was DROPPED on request (replaced by the viewer);
+`scripts/build_physics_demo.py` remains but is unused.
 
-Why a web (three.js) viewer, not live Isaac: runs in any laptop browser with **zero GPU/crash risk**
-on demo day. Isaac is used offline to produce the scene export and the pre-rendered clips.
+**The stacking exhibit (`rl/stack_demo.py`).** The demonstration that a stability critic run under
+SAGE's physics certifies the impossible. A 4-block tower takes an identical nudge (at SAGE's own
+0.5 m/s cap): under SAGE's per-step velocity caps + heavy damping the tower cannot be knocked over
+(the caps throttle the rotation a topple needs → 4/4 blocks hold); under grounded physics the same
+nudge topples it (1/4). This is the permanent version of the angular-cap finding — the cap limits
+rotational *rate*, so a static offset still falls eventually, but a *disturbance* is absorbed
+forever. Honest note: the arm cannot cheaply build a precarious stack via IK (tried, too fragile),
+so the tower is pre-built and the demo is the physics *response* to the disturbance, not the stacking
+motion.
 
-Components — status:
-1. **DONE `scripts/export_glb.py`** — SAGE scene `objects/*.ply` (world-positioned) → decimated,
-   colour-coded `.glb` (~0.3-1.2 MB). Adds a floor plane (SAGE makes walls/floor procedurally, not
-   plys). Colours objects by role: grey furniture, green manipuland (small + graspable), red culled
-   hazard. `--highlight <source_id>` reds the movers; `--cull <source_id>` drops them. Note: SAGE's
-   `place_id` is an object id, meshes are keyed by `source_id`.
-2. **DONE (MVP works) `scripts/build_viewer.py` → `results/web/viewer.html`** — self-contained
-   (three.js r128 + glbs inlined base64, no server/internet). 6-scene dropdown gallery, OrbitControls
-   (orbit/zoom/pan), legend, fit-to-view camera. **Verified in Chrome: loads, switches, orbits.**
-3. **LIMITATION — untextured.** The plys are flat grey; real appearance is in per-face UV texcoords
-   (non-standard `texcoord`/`texcoord_indices` ply layout trimesh doesn't auto-read) + separate
-   `_texture.png`. To texture: read via `plyfile`, unweld to per-corner verts, attach UVs + image as
-   `trimesh.visual.TextureVisuals`, export glb. Do this for the ONE workable scene first.
-4. **TODO — browser physics (the interactive payoff):** rapier.js / cannon-es rigid bodies, mouse
-   grab → pick up / throw, and a *SAGE-cap vs grounded* toggle (cap angular velocity so you feel
-   objects won't tip — the headline finding, hands-on).
-5. **Fallbacks (pre-rendered, in `report/`):** cull before/after, red-movers GIF, push clip.
+## RL (isolated `.venv-rl`; see memory run-heavy-jobs-serially)
+Kept out of the Isaac venv so it can't break Isaac's pins. stable-baselines3 + gymnasium + mujoco
+(pybullet needs a C++ compiler we don't have — use mujoco). Franka from mujoco_menagerie in
+`rl/franka/`. Key files: `rl/env.py` (abstract single-object push/tip env, SAGE vs grounded
+physics), `rl/fair_study.py` (3-seed cross-eval -> `rl/fair_results.json`), `rl/render_eval.py`
+(eval videos), `rl/scene_mjc.py` (MuJoCo scene from a SAGE layout + `auto_cull`), `rl/arm_demo.py`
+(Franka pick-place via offline 6-DOF IK — orientation-locked, works), `rl/arm_in_scene.py`
+(tabletop arm + real SAGE cup; `arm_scene.gif` is its grounded panel), `rl/stack_demo.py` (the
+stacking exhibit: tower + identical nudge, SAGE stands vs grounded topples), `rl/arm_flip.py` (the
+training-blocker exhibit: arm pushes a tall object, SAGE won't rotate it / grounded topples — same
+scripted motion, only the object's freejoint is velocity-capped under SAGE),
+`rl/instability_stats.py` (54-scene settle).
+Validation anchor: `rl/_validate_cap.py` shows MuJoCo reproduces the Isaac angular-cap split.
 
-Priority (per user): get ONE scene fully workable (texture + physics interact) BEFORE polishing 5.
-Then the 5 "nice" scenes last (likely Isaac-rendered turntables — prettiest, lowest risk).
+## Faithful Isaac scripts (the defensible anchor, serial GPU)
+`scripts/ablate_physics.py` (which setting breaks which motion — angular cap), `scripts/tip_battery.py`
+(controller-independent tip impossibility), `scripts/critic_masks.py` (SAGE's critic certifies
+objects that then topple), `scripts/confirm_pinned.py` (as-shipped = frozen), `scripts/poll_scenes.py`
+(metadata over 130 scenes), `scripts/_check_overlap.py` (mesh-level overlap truth).
 
-Assets ready: scenes `188d1c83`(clean), `d106e755`, `afd3c670`, `e5955e50`, `cf6c1dfd`(cluttered);
-glbs in `results/web/`; cull result `results/isaac/cull_*.json`; ablation `results/isaac/ablation.json`;
-poll `results/poll_all_rooms.json`; `report/` images+gifs.
-
-## Pipeline acceptance (scripts/test_pipeline.py) — current
-On `cf6c1dfd`: **culls correctly PASS** (removes the 6 movers), **usable PASS** (culled scene has 0
-movers of 13 remaining). **adds-physics FAIL** is a test-wiring quirk, not a real failure: the check
-reads friction from a readback that didn't capture the grounded value — `grounded_settle` strips
-damping (confirmed) but the friction read-back path needs fixing in the acceptance script (the ground
-step itself works; see `physics_usd.apply_props`). Fix the check, then it's 3/3.
+## Pipeline acceptance (scripts/test_pipeline.py)
+On `cf6c1dfd`: culls correctly PASS, usable PASS. The "adds-physics" check is a test-wiring quirk
+(reads friction from a readback that didn't capture the grounded value) — the grounding step works
+(`physics_usd.apply_props`); fix the check to get 3/3.
 
 ## Notes
 - Every path resolves against the repo root (`config.repo_path`).

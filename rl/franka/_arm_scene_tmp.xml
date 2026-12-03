@@ -1,11 +1,13 @@
 
 <mujoco model="arm_in_scene">
   <include file="panda.xml"/>
-  <visual><global offwidth="640" offheight="480"/></visual>
+  <visual><global offwidth="640" offheight="520"/><headlight diffuse="0.5 0.5 0.5" ambient="0.4 0.4 0.4"/></visual>
   <worldbody>
-    <geom type="plane" size="4 4 0.1" rgba="0.2 0.21 0.25 1"/>
-    <light pos="0.5 0 2.5" dir="0 0 -1"/>
-    <geom type="box" pos="0.5 0 0.05" size="0.3 0.45 0.05" rgba="0.5 0.45 0.4 1"/>
-    <body name="cup" pos="0.5 0.0 0.15475933949835818"><freejoint/><geom type="box" size="0.033761186375013436 0.0413665493478257 0.04928340554852235" mass="0.15" rgba="0.3 0.8 0.5 1"/></body><body name="nb0" pos="0.7371588097396651 -0.04122585381488175 0.13964186290111502"><freejoint/><geom type="box" size="0.04241173021986541 0.03413456001728901 0.03548230921134353" mass="0.15" rgba="0.75 0.4 0.35 1"/></body><body name="nb1" pos="0.6129671015861013 -0.1331980997361062 0.13332480719893064"><freejoint/><geom type="box" size="0.058358524475098754 0.04412022594158982 0.029991369249065297" mass="0.15" rgba="0.75 0.4 0.35 1"/></body>
+    <geom type="plane" size="4 4 0.1" rgba="0.26 0.27 0.32 1"/>
+    <light pos="0.5 0.3 2.2" dir="-0.1 -0.1 -1" diffuse="0.9 0.9 0.9"/>
+    <light pos="0.0 -0.6 1.6" dir="0.3 0.4 -1" diffuse="0.5 0.5 0.6"/>
+    <geom type="box" pos="0.52 0.0 0.06" size="0.34 0.4 0.06"
+          rgba="0.55 0.5 0.44 1"/>
+    <body name="cup" pos="0.52 0.0 0.17442818736411259"><freejoint/><geom type="cylinder" size="0.028276583949530632 0.051706777995906957" mass="0.15" rgba="0.3 0.85 0.5 1"/></body><body name="nb0" pos="0.8270020867560774 0.02596521645987293 0.20371329096851648"><freejoint/><geom type="box" size="0.061878953764757265 0.05390458610103909 0.07534196187166482" mass="0.5" rgba="0.78 0.42 0.36 1"/></body><body name="nb1" pos="0.5363927540042517 0.16565512468748067 0.17674131250244116"><freejoint/><geom type="box" size="0.02404774291846354 0.024019773024643008 0.051067181252197044" mass="0.05" rgba="0.78 0.42 0.36 1"/></body>
   </worldbody>
 </mujoco>
