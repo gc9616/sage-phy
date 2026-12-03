@@ -19,9 +19,9 @@ LIB = WEB / "lib"
 # our grounded-scene selection: (dropdown label, glb stem in results/web)
 # produced by scripts/build_viewer_glbs.py (real SAGE meshes, green manipulands / grey furniture)
 SCENES = [
-    ("Dining table — grounded", "view_dining"),
-    ("Sideboard — grounded", "view_sideboard"),
-    ("Kitchen — grounded", "view_kitchen"),
+    ("Dining room", "view_dining"),
+    ("Sideboard", "view_sideboard"),
+    ("Kitchen", "view_kitchen"),
     ("Cup island — dense clutter", "view_cupisland"),
 ]
 
@@ -92,7 +92,7 @@ addEventListener("resize", ()=>{ camera.aspect=innerWidth/innerHeight; camera.up
 """
 
 HTML = f"""<meta charset="utf-8">
-<title>SAGE grounded-scene viewer</title>
+<title>SAGE scene gallery — critic view</title>
 <style>
   html,body{{margin:0;height:100%;overflow:hidden;background:#12131a;font-family:system-ui,sans-serif}}
   #nav{{position:fixed;top:0;left:0;right:0;z-index:20;background:#0d0e13ee;border-bottom:1px solid #2a2c36;

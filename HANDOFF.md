@@ -80,11 +80,14 @@ their filenames across re-renders). `serve_nocache.py` sends `Cache-Control: no-
    stats. Built by `rl/build_results_page.py`. The old invisible-force PPO eval gifs
    (`eval_push.gif`, `eval_tip.gif`) were DROPPED from the page (user: unintuitive); the arm clips are
    the embodied, visible version of the same results. `render_eval.py` still produces them if needed.
-2. **viewer.html** — interactive 3D gallery of the grounded scenes (real SAGE meshes, green
-   manipulands / grey furniture; drag to orbit, dropdown to switch). GLBs produced by
-   `scripts/build_viewer_glbs.py` (runs `scripts/export_glb.py` per scene in `.venv`), page by
-   `scripts/build_viewer.py`. The 3D scene-gallery was previously dropped for renders, then brought
-   back on request — it reads well with the real meshes.
+2. **viewer.html** — interactive 3D gallery, real SAGE meshes **coloured by the critic**: green =
+   graspable manipuland, **red = culled** (drift >15 cm under real physics), grey = furniture and
+   wall/ceiling fixtures. Drag to orbit, dropdown to switch scenes. GLBs by
+   `scripts/build_viewer_glbs.py` — it runs `scene_mjc.auto_cull` (in `.venv-rl`) to get the cull set,
+   maps object ids → mesh source_ids, and shells out to `scripts/export_glb.py` (with the `.venv`
+   interpreter, which has trimesh) passing them as `--highlight`. Page by `scripts/build_viewer.py`.
+   Wall/ceiling fixtures are grey here too (export_glb `is_manipuland` excludes `place_id`
+   wall/ceiling), consistent with the instability fix. Re-run both after any cull/classifier change.
 3. **wall.html** — the 50-scene instability wall: each scene settled under real physics, SAGE
    (falls) vs our fix (stable), side by side. GIFs in `results/web/gifs/` (`rl/batch_render.py`);
    page by `rl/build_gif_wall.py`.
