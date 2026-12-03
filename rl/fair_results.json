@@ -1,0 +1,62 @@
+{
+ "push": {
+  "sage": {
+   "sage": {
+    "full_mean": 0.147,
+    "full_std": 0.038,
+    "fair_mean": 0.147,
+    "usable_frac": 1.0
+   },
+   "grounded": {
+    "full_mean": 0.187,
+    "full_std": 0.094,
+    "fair_mean": 0.187,
+    "usable_frac": 1.0
+   }
+  },
+  "grounded": {
+   "sage": {
+    "full_mean": 0.487,
+    "full_std": 0.019,
+    "fair_mean": 0.487,
+    "usable_frac": 1.0
+   },
+   "grounded": {
+    "full_mean": 0.787,
+    "full_std": 0.074,
+    "fair_mean": 0.787,
+    "usable_frac": 1.0
+   }
+  }
+ },
+ "tip": {
+  "sage": {
+   "sage": {
+    "full_mean": 0.0,
+    "full_std": 0.0,
+    "fair_mean": 0.0,
+    "usable_frac": 1.0
+   },
+   "grounded": {
+    "full_mean": 1.0,
+    "full_std": 0.0,
+    "fair_mean": 1.0,
+    "usable_frac": 1.0
+   }
+  },
+  "grounded": {
+   "sage": {
+    "full_mean": 0.0,
+    "full_std": 0.0,
+    "fair_mean": 0.0,
+    "usable_frac": 1.0
+   },
+   "grounded": {
+    "full_mean": 1.0,
+    "full_std": 0.0,
+    "fair_mean": 1.0,
+    "usable_frac": 1.0
+   }
+  }
+ }
+}
