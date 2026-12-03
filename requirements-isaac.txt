@@ -1,7 +1,12 @@
 # Extra packages for Isaac Sim's bundled Python, needed by SAGE's kits loader
 # (isaacsim_utils.py -> tex_utils_local.py, glb_utils.py, utils.py).
 #   <isaac>/python.sh -m pip install -r requirements-isaac.txt
+#
+# plyfile is pinned <1.1 because 1.1+ requires numpy>=2.0, which conflicts with
+# isaacsim-kernel 5.0.0.0's pinned numpy==1.26.0 (and numba's numpy<1.27).
 trimesh
-plyfile
+plyfile==1.0.3
 xatlas
-pytest
+pygltflib  # glb_utils.py (SAGE's kits), not in SAGE's own requirements but imported by it
+pytest==8.3.4  # pytest>=9 requires packaging>=24, conflicts with isaacsim-core's packaging==23.0
+usd-core  # standalone pxr for tests/test_physics_usd.py (no Isaac Sim bootstrap needed)

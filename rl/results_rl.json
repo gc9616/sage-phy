@@ -1,0 +1,46 @@
+{
+ "push": {
+  "sage": {
+   "sage": {
+    "success": 0.28,
+    "metric": 0.146
+   },
+   "grounded": {
+    "success": 0.26,
+    "metric": 0.166
+   }
+  },
+  "grounded": {
+   "sage": {
+    "success": 0.56,
+    "metric": 0.078
+   },
+   "grounded": {
+    "success": 0.86,
+    "metric": 0.068
+   }
+  }
+ },
+ "tip": {
+  "sage": {
+   "sage": {
+    "success": 0.0,
+    "metric": 52.339
+   },
+   "grounded": {
+    "success": 1.0,
+    "metric": 99.623
+   }
+  },
+  "grounded": {
+   "sage": {
+    "success": 0.0,
+    "metric": 3.817
+   },
+   "grounded": {
+    "success": 1.0,
+    "metric": 79.69
+   }
+  }
+ }
+}

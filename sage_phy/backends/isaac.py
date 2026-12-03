@@ -41,17 +41,33 @@ class IsaacBackend:
 
     def __init__(self, cfg: dict, sage_kits: str | None = None, headless: bool = True,
                  physics_dt: float = 1 / 240):
+        kits = repo_path(sage_kits or os.environ.get("SAGE_KITS", "data/sage/kits")).resolve()
+        if not (kits / "isaacsim_utils.py").exists():
+            raise FileNotFoundError(f"SAGE kits not found at {kits}; set SAGE_KITS")
+        sys.path.insert(0, str(kits))
+        # VERIFY (Windows): isaacsim_utils pulls in xatlas (via tex_utils_local, glb_utils),
+        # a native extension with its own thread pool. Importing it after SimulationApp has
+        # started crashes (MSVC condition-variable signal inside xatlas's .pyd) -- reproducible
+        # every time via this backend, never via SAGE's own demo script, which imports
+        # isaacsim_utils before starting the app. Import it first here too, for the same reason.
+        import isaacsim_utils  # noqa: F401
+
         from isaacsim import SimulationApp
-        self.app = SimulationApp({"headless": headless})
+        # VERIFY (hybrid-GPU Windows laptops): the RTX Hydra renderer segfaults in
+        # rtx.scenedb.plugin on the Vulkan backend (isaac-sim/IsaacSim#912). Forcing D3D12
+        # avoids it; harmless elsewhere since every episode here runs with render=False.
+        self.app = SimulationApp({
+            "headless": headless,
+            "extra_args": [
+                "--/app/vulkan=false",
+                "--/rtx/verifyDriverVersion/enabled=false",
+            ],
+        })
         global physics_usd
         from .. import physics_usd as _pu
         physics_usd = _pu
         self.cfg = cfg
         self.dt = physics_dt
-        kits = repo_path(sage_kits or os.environ.get("SAGE_KITS", "data/sage/kits")).resolve()
-        if not (kits / "isaacsim_utils.py").exists():
-            raise FileNotFoundError(f"SAGE kits not found at {kits}; set SAGE_KITS")
-        sys.path.insert(0, str(kits))
         self._layout = None
         self._dirty = False     # USD physics changed since the SAGE load
         self.sim = None
@@ -121,34 +137,88 @@ class IsaacBackend:
         self.obj_view = self.tv.create_rigid_body_view(prim_path)
         self.pusher_view = self.tv.create_rigid_body_view(PUSHER)
         self.idx = np.array([0], dtype=np.uint32)
+        self._obj_prim = prim_path
+        # SAGE bakes geometry into world-space verts with an IDENTITY body frame at the world
+        # origin (kits/isaacsim_utils.py: points = verts, no transform), so the rigid-body pose
+        # the tensor view reports is NOT the object's pose -- its geometry sits metres away.
+        # Capture the constant geometry-centroid offset in the body's local frame at spawn, so
+        # _pose()/_reset_object/_push can work in the object's geometry frame. Without this the
+        # pusher is placed near the origin (never contacts) and the reset rotates the object
+        # about the distant origin, flinging it (verified: 24 cm teleport on a 3 deg jitter).
+        p_body, q = self._pose_body()
+        c0 = self._centroid(prim_path)
+        self._c_local = self._quat_to_R(q).T @ (c0 - p_body)
+        self._c_spawn = c0
 
-    def _pose(self) -> tuple[np.ndarray, np.ndarray]:
-        tf = self.obj_view.get_transforms()[0]   # px py pz qx qy qz qw
+    @staticmethod
+    def _quat_to_R(q: np.ndarray) -> np.ndarray:
+        x, y, z, w = q
+        return np.array([
+            [1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)],
+            [2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)],
+            [2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)],
+        ])
+
+    def _centroid(self, prim_path: str) -> np.ndarray:
+        from pxr import Usd, UsdGeom
+        prim = self.stage.GetPrimAtPath(prim_path)
+        pts = np.asarray(UsdGeom.Mesh(prim).GetPointsAttr().Get(), dtype=np.float64)
+        m = np.array(UsdGeom.Xformable(prim).ComputeLocalToWorldTransform(Usd.TimeCode.Default()))
+        w = pts @ m[:3, :3] + m[3, :3]
+        return 0.5 * (w.min(axis=0) + w.max(axis=0))
+
+    def _pose_body(self) -> tuple[np.ndarray, np.ndarray]:
+        tf = self.obj_view.get_transforms()[0]   # px py pz qx qy qz qw (body frame)
         return tf[:3].copy(), tf[3:].copy()
 
+    def _pose(self) -> tuple[np.ndarray, np.ndarray]:
+        """Object pose: geometry centroid in world + orientation (= body orientation, since
+        geometry is baked rigidly to the body). Derived from the body pose and the constant
+        spawn offset so it tracks the object, not SAGE's origin-anchored body frame."""
+        p_body, q = self._pose_body()
+        return self._quat_to_R(q) @ self._c_local + p_body, q
+
+    def _set_object_pose(self, centroid: np.ndarray, q: np.ndarray) -> None:
+        """Place the object so its geometry centroid is at `centroid` with orientation `q`."""
+        p_body = np.asarray(centroid, float) - self._quat_to_R(q) @ self._c_local
+        self.obj_view.set_transforms(np.concatenate([p_body, q])[None].astype(np.float32), self.idx)
+
     def _reset_object(self, ep: dict) -> None:
-        """Seeded jitter of +-5 mm and +-3 deg about z on the authored pose."""
+        """Seeded jitter of +-5 mm and +-3 deg yaw about the object's own centroid (not the
+        distant body origin), restarting from the spawn centroid each episode."""
         rng = random.Random(f"{ep['object_id']}|{ep['seed']}")
         e1 = self.cfg["e1"]
         dx, dy = (rng.uniform(-e1["jitter_pos"], e1["jitter_pos"]) for _ in range(2))
         yaw = math.radians(rng.uniform(-e1["jitter_yaw_deg"], e1["jitter_yaw_deg"]))
-        p, q = self._pose()
+        _, q = self._pose()
         qz = np.array([0, 0, math.sin(yaw / 2), math.cos(yaw / 2)])
         x1, y1, z1, w1 = qz
         x2, y2, z2, w2 = q
         qn = np.array([w1 * x2 + x1 * w2 + y1 * z2 - z1 * y2, w1 * y2 - x1 * z2 + y1 * w2 + z1 * x2,
                        w1 * z2 + x1 * y2 - y1 * x2 + z1 * w2, w1 * w2 - x1 * x2 - y1 * y2 - z1 * z2])
-        self.obj_view.set_transforms(np.concatenate([p + [dx, dy, 0], qn])[None].astype(np.float32), self.idx)
+        self._set_object_pose(self._c_spawn + np.array([dx, dy, 0.0]), qn)
         self.obj_view.set_velocities(np.zeros((1, 6), np.float32), self.idx)
         for _ in range(int(0.25 / self.dt)):     # settle
             self.sim.step(render=False)
 
     def _extent_along(self, prim_path: str, axis: np.ndarray) -> tuple[float, float, np.ndarray]:
-        """Half-extent of the object's world bbox along `axis`, COM height, centre."""
+        """Half-extent of the object's world bbox along `axis`, COM height, centre.
+
+        VERIFY (found via F0 investigation): SAGE's converter (kits/isaacsim_utils.py)
+        authors a placeholder `extent` of (-100,-100,-100)/(100,100,100) on every mesh.
+        UsdGeom.BBoxCache trusts that authored extent unconditionally -- even with
+        useExtentsHint=False, since `extent` is the authoritative Boundable attribute --
+        so a BBoxCache-based bbox is ~100 m regardless of the object's real size, which
+        placed the pusher nowhere near the object in every push episode run so far.
+        Computed here instead from the mesh's own point cloud transformed by the prim's
+        current world transform (verified against ComputeLocalToWorldTransform directly).
+        """
         from pxr import Usd, UsdGeom
-        cache = UsdGeom.BBoxCache(Usd.TimeCode.Default(), [UsdGeom.Tokens.default_])
-        r = cache.ComputeWorldBound(self.stage.GetPrimAtPath(prim_path)).ComputeAlignedRange()
-        lo, hi = np.array(r.GetMin()), np.array(r.GetMax())
+        prim = self.stage.GetPrimAtPath(prim_path)
+        pts = np.asarray(UsdGeom.Mesh(prim).GetPointsAttr().Get(), dtype=np.float64)
+        m = np.array(UsdGeom.Xformable(prim).ComputeLocalToWorldTransform(Usd.TimeCode.Default()))
+        world = pts @ m[:3, :3] + m[3, :3]
+        lo, hi = world.min(axis=0), world.max(axis=0)
         half = 0.5 * float(np.abs((hi - lo)[:2] @ np.abs(axis[:2])))
         return half, float(0.5 * (lo[2] + hi[2])), 0.5 * (lo + hi)
 

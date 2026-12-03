@@ -41,7 +41,8 @@ def test_readback_reports_sage_direct_friction():
     mug = rows["/World/mug"]
     assert mug["mass"] == pytest.approx(0.25) and mug["rigid"]
     c = mug["colliders"][0]
-    assert c["direct_static"] == 1e20 and c["material"] is None  # nothing bound
+    # direct_static is a USD float (32-bit); 1e20 round-trips as ~1.00000002e20
+    assert c["direct_static"] == pytest.approx(1e20) and c["material"] is None  # nothing bound
     assert not rows["/World/table"]["rigid"]
 
 

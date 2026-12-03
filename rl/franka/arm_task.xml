@@ -1,0 +1,20 @@
+<mujoco model="panda_pick_place">
+  <include file="panda.xml"/>
+  <statistic center="0.3 0 0.4" extent="1.2"/>
+  <visual>
+    <global offwidth="640" offheight="480" azimuth="130" elevation="-25"/>
+  </visual>
+  <worldbody>
+    <light pos="0.5 0 2" dir="0 0 -1"/>
+    <geom name="floor" type="plane" size="3 3 0.1" rgba="0.2 0.21 0.25 1"/>
+    <!-- a table (support surface) in front of the arm -->
+    <geom name="table" type="box" pos="0.5 0 0.2" size="0.25 0.35 0.2" rgba="0.5 0.45 0.4 1"/>
+    <!-- the target object to pick -->
+    <body name="cube" pos="0.45 -0.1 0.43">
+      <freejoint name="cube_j"/>
+      <geom name="cube_g" type="box" size="0.022 0.022 0.022" mass="0.05" rgba="0.3 0.7 0.45 1"/>
+    </body>
+    <!-- goal marker (visual only) -->
+    <site name="goal" pos="0.55 0.18 0.42" size="0.03" rgba="0.9 0.6 0.1 0.5"/>
+  </worldbody>
+</mujoco>

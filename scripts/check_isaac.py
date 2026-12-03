@@ -10,7 +10,18 @@ import time
 
 from isaacsim import SimulationApp
 
-app = SimulationApp({"headless": True})
+# VERIFY (this machine): the RTX Hydra renderer segfaults in rtx.scenedb.plugin on this
+# hybrid-GPU laptop (NVIDIA RTX 4060 Laptop GPU + Intel iGPU) on the Vulkan backend --
+# reproducible on both driver 551.95 and 621.40, so not a driver-version issue. Matches
+# isaac-sim/IsaacSim#912 (Windows, rtx.scenedb crash on Vulkan; D3D12 backend works).
+# Forcing D3D12 via --/app/vulkan=false avoids the crash entirely.
+app = SimulationApp({
+    "headless": True,
+    "extra_args": [
+        "--/app/vulkan=false",
+        "--/rtx/verifyDriverVersion/enabled=false",
+    ],
+})
 
 import omni.usd  # noqa: E402
 from pxr import Gf, UsdGeom, UsdPhysics  # noqa: E402
