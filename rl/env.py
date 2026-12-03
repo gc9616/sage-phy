@@ -45,8 +45,12 @@ class SagePolicyEnv(gym.Env):
 
     def __init__(self, task: str = "push", physics: str = "grounded",
                  hx=0.04, hy=0.04, hz=None, mass=0.3, force=2.5,
-                 ang_cap=0.5, lin_cap=0.5, sage_damp=10.0, grounded_damp=0.1,
+                 ang_cap=np.radians(0.5), lin_cap=0.5, sage_damp=10.0, grounded_damp=0.1,
                  max_steps=80, goal_radius=0.3, seed=0):
+        # ang_cap is SAGE's MaxAngularVelocity = 0.5 DEG/s (not rad/s), confirmed in Isaac
+        # (results/isaac/ablation.json). This is stricter than the 0.5 rad/s an earlier version
+        # used; it only makes the tip task harder under SAGE (already 0%), and the push task does
+        # not use the angular cap, so the reported fair_results.json numbers are unaffected.
         # task-appropriate object: a squat puck for PUSH (slides, won't tip); a tall object for
         # TIP (topples). Same force/physics otherwise, so the physics mode is the only variable.
         if hz is None:

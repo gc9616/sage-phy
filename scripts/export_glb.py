@@ -36,6 +36,8 @@ OPEN = ("countertop", "counter", "island", "table", "dining", "desk", "sideboard
 def is_manipuland(o: dict, by_sid: dict) -> bool:
     if critic.is_furniture(o.get("type", "")):
         return False
+    if o.get("place_id") in ("wall", "ceiling"):   # wall art / clocks / sconces are fixtures, grey
+        return False
     d = o.get("dimensions", {})
     gw = min(d.get("width", 9), d.get("length", 9))
     parent = by_sid.get(o.get("place_id"))  # place_id is an object id, not source_id

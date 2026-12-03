@@ -118,7 +118,8 @@ visual before/after.
 - Faithful Isaac confirms: tip battery 6° (SAGE) vs 178° (grounded); SAGE's critic certifies
   objects that topple 46–60° under real physics; as-shipped scenes are frozen (1.9 cm drift)
   but 6/19 objects fly up to 64 cm once unpinned.
-- Scaled: 38% of objects (54 scenes) fall under real physics; the fix culls them + grounds params.
+- Scaled: 21.5% of objects (53 scenes) fall under real physics (wall/ceiling-mounted fixtures held
+  static, as they are in the real scene); the fix culls the fallers + grounds params.
 
 **Validated on Isaac Sim 5.0 (D3D12, headless):** G1 gate; Stage-1 readback audit (friction 10²⁰,
 damping 10, caps 0.5); push physical after the geometry-frame fix (`docs/isaac_setup.md`); 23 tests.

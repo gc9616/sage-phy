@@ -3,13 +3,17 @@ needs the object to ROTATE -- it pushes a tall object over. Side by side, SAGE p
 with the IDENTICAL scripted arm motion:
 
   grounded : the object topples -- a successful demonstration.
-  SAGE     : the angular-velocity cap forbids rotation, so the same push just slides the object
-             flat along the table. The demo never succeeds.
+  SAGE     : the angular-velocity cap (0.5 deg/s) forbids rotation, so the identical push cannot
+             tip the object; it just stands there. The demo never succeeds.
 
 The point: to train a manipulation policy you need at least one successful rollout -- a scripted
 expert demo to imitate, or one reward-achieving episode for RL. Under SAGE's physics this task
 cannot be completed at all, so there is nothing to learn from. That is the training blocker, shown
-on a real arm (the quantitative version is the PPO tip task: 0% under SAGE).
+on a real arm (the quantitative version is the Isaac ablation + PPO tip task: 0% under SAGE).
+
+SAGE physics here uses rl/sage_physics.sage_step: the object's angular velocity is clamped to
+0.5 deg/s (SAGE's real MaxAngularVelocity, confirmed in Isaac) BEFORE position integration, so the
+clamp faithfully forbids rotation even under the arm's rigid contact (a post-hoc clamp would leak).
 
     .venv-rl/Scripts/python rl/arm_flip.py
 """
@@ -23,6 +27,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from arm_demo import solve_ik, ARM
+from sage_physics import sage_step, object_dofs
 
 FRANKA_DIR = Path(__file__).resolve().parent / "franka"
 ROOT = Path(__file__).resolve().parent.parent
@@ -68,24 +73,13 @@ def build_xml():
 </mujoco>"""
 
 
-def cap_obj(d, m, dof, ang=0.5, lin=0.5, damp=8.0):
-    dt = m.opt.timestep
-    v = d.qvel[dof:dof+3]; vm = np.linalg.norm(v)
-    if vm > lin:
-        d.qvel[dof:dof+3] = v * (lin / vm)
-    w = d.qvel[dof+3:dof+6]; wm = np.linalg.norm(w)
-    if wm > ang:
-        d.qvel[dof+3:dof+6] = w * (ang / wm)
-    d.qvel[dof:dof+6] *= max(0.0, 1.0 - damp * dt)
-
-
 def run(physics):
     (FRANKA_DIR / "_flip_tmp.xml").write_text(build_xml())
     m = mujoco.MjModel.from_xml_path(str(FRANKA_DIR / "_flip_tmp.xml"))
     d = mujoco.MjData(m)
     mujoco.mj_resetDataKeyframe(m, d, 0); mujoco.mj_forward(m, d)
     obj = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "obj")
-    dof = m.jnt_dofadr[m.body_jntadr[obj]]
+    dofs = object_dofs(m, ["obj"])
     sage = physics == "sage"
     r = mujoco.Renderer(m, 460, 560)
     cam = mujoco.MjvCamera(); cam.distance = 1.25; cam.azimuth = 152; cam.elevation = -16
@@ -94,8 +88,9 @@ def run(physics):
 
     def step():
         if sage:
-            cap_obj(d, m, dof)
-        mujoco.mj_step(m, d)
+            sage_step(m, d, dofs)       # SAGE caps (0.5 deg/s), clamped before integration
+        else:
+            mujoco.mj_step(m, d)
 
     def snap():
         r.update_scene(d, cam); frames.append(r.render().copy())

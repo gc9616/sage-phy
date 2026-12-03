@@ -37,6 +37,19 @@ def is_furniture(t: str) -> bool:
     return any(f in t for f in FURNITURE)
 
 
+# SAGE places wall/ceiling-mounted items (paintings, artwork, clocks, mirrors, sconces, tapestries)
+# with place_id "wall"/"ceiling". In the real scene they are fixed to the wall; our box
+# reconstruction has no wall joint, so if left dynamic they fall under gravity and get miscounted as
+# "unstable". They are static fixtures -- treat them as such (they are ~20% of all objects).
+WALL_MOUNTS = ("wall", "ceiling")
+
+
+def is_static(o: dict) -> bool:
+    """A scene object that should NOT be a free rigid body: furniture/fixtures, or anything mounted
+    on a wall or ceiling (place_id)."""
+    return is_furniture(o.get("type", "")) or o.get("place_id") in WALL_MOUNTS
+
+
 def yaw_quat(deg):
     a = math.radians(deg) / 2
     return f"{math.cos(a)} 0 0 {math.sin(a)}"
@@ -61,7 +74,7 @@ def build_xml(layout: dict, physics: str, cull=(), dynamic_only=False,
         cz = p["z"] + hz            # MuJoCo box centre = base + half height
         q = yaw_quat((o.get("rotation") or {}).get("z", 0.0))
         size = f"{max(hx,0.01)} {max(hy,0.01)} {max(hz,0.01)}"
-        if is_furniture(o["type"]):
+        if is_static(o):
             if dynamic_only:
                 continue
             static.append(

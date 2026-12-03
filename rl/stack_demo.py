@@ -1,12 +1,17 @@
 """Stacking under SAGE physics vs grounded physics -- the task that exposes SAGE's flaw.
 
-A four-block tower is built, then an IDENTICAL disturbance (a nudge at SAGE's own 0.5 m/s velocity
+A four-block tower is built, then an IDENTICAL disturbance (a nudge at SAGE's own 0.5 m/s linear
 cap) hits it. The nudge is byte-for-byte the same in both runs; only the scene physics differs:
 
-  SAGE      : per-step angular + linear velocity caps (0.5) and heavy damping on every object
-              (exactly what SAGE's loader bakes on). The tower CANNOT be knocked over -- the caps
-              freeze the rotation a topple needs, so SAGE certifies it "stable".
-  grounded  : caps lifted, light damping. The same nudge topples the tower -- the honest outcome.
+  SAGE      : SAGE's shipped caps via rl/sage_physics.sage_step -- angular velocity clamped to
+              0.5 DEG/s (a hard kinematic limit, confirmed in Isaac), linear to 0.5 m/s, damping 10,
+              clamped BEFORE position integration (faithful PhysX order). The tower cannot be knocked
+              over -- the blocks physically cannot rotate fast enough to topple, so SAGE calls it
+              "stable".
+  grounded  : caps lifted, light damping (mujoco.mj_step). The same nudge topples the tower.
+
+See rl/sage_physics.py for why the cap is 0.5 deg/s (not rad/s) and why the clamp must precede
+integration -- getting either wrong makes SAGE look far less frozen than it is.
 
 Why this matters: push and pick-and-place need only translation, so they train fine under SAGE.
 Stacking's whole point is balance + disturbance-resistance -- exactly what SAGE's frozen physics
@@ -16,10 +21,15 @@ fakes. Static stability is the wrong bar for embodied AI.
 """
 from pathlib import Path
 
+import sys
+
 import numpy as np
 import mujoco
 import imageio.v2 as imageio
 from PIL import Image, ImageDraw, ImageFont
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from sage_physics import sage_step, object_dofs
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -49,7 +59,7 @@ def build_xml():
                    f'rgba="{COLORS[i]}" friction="1 0.02 0.001"/></body>')
     return f"""
 <mujoco model="stack_demo">
-  <option timestep="0.004" gravity="0 0 -9.81"/>
+  <option timestep="0.002" gravity="0 0 -9.81"/>
   <statistic center="0 0 0.12" extent="0.5"/>
   <visual><global offwidth="520" offheight="560"/>
     <headlight diffuse="0.55 0.55 0.55" ambient="0.4 0.4 0.4"/></visual>
@@ -62,42 +72,34 @@ def build_xml():
 </mujoco>"""
 
 
-def cap_blocks(d, m, ang=0.5, lin=0.5, damp=8.0):
-    """SAGE's caps + damping on every free body (all bodies here are blocks)."""
-    dt = m.opt.timestep
-    for i in range(0, d.qvel.shape[0] - 5, 6):
-        v = d.qvel[i:i+3]; vm = np.linalg.norm(v)
-        if vm > lin:
-            d.qvel[i:i+3] = v * (lin / vm)
-        w = d.qvel[i+3:i+6]; wm = np.linalg.norm(w)
-        if wm > ang:
-            d.qvel[i+3:i+6] = w * (ang / wm)
-        d.qvel[i:i+6] *= max(0.0, 1.0 - damp * dt)
-
-
 def run(physics):
     m = mujoco.MjModel.from_xml_string(build_xml())
     d = mujoco.MjData(m); mujoco.mj_forward(m, d)
     bid = [mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, f"blk{i}") for i in range(N)]
+    dofs = object_dofs(m, [f"blk{i}" for i in range(N)])
     sage = physics == "sage"
     r = mujoco.Renderer(m, 560, 520)
     cam = mujoco.MjvCamera(); cam.distance = 0.78; cam.azimuth = 142; cam.elevation = -12
     cam.lookat[:] = [0.02, 0.0, 0.13]
     frames = []
 
-    def go(nsteps):
-        for _ in range(nsteps):
-            if sage:
-                cap_blocks(d, m)
+    def step():
+        if sage:
+            sage_step(m, d, dofs)        # SAGE caps, clamped before integration (faithful PhysX)
+        else:
             mujoco.mj_step(m, d)
-            if _ % 2 == 0:
+
+    def go(nsteps):
+        for k in range(nsteps):
+            step()
+            if k % 2 == 0:
                 r.update_scene(d, cam); frames.append(r.render().copy())
 
-    go(40)                                  # settle the built tower
-    for b in bid[2:]:                        # identical nudge: top two blocks at the 0.5 cap
+    go(80)                                  # settle the built tower (dt=0.002)
+    for b in bid[2:]:                        # identical nudge: top two blocks at the 0.5 m/s cap
         a = m.jnt_dofadr[m.body_jntadr[b]]
         d.qvel[a] = 0.5; d.qvel[a + 1] = 0.12
-    go(240)
+    go(480)
 
     intact = sum(1 for i, b in enumerate(bid)
                  if abs(d.xpos[b][2] - (HALF + i * 2 * HALF)) < 0.03)
@@ -123,9 +125,10 @@ def main():
     pad = np.full((h + barh, 10, 3), 20, np.uint8)
     comb = [np.hstack([np.vstack([barL, halves[0][i]]), pad, np.vstack([barG, halves[1][i]])])
             for i in range(n)]
+    comb = comb[::2]               # dt=0.002 doubled the frames; subsample for a light web gif
     out = ROOT / "results/web/stack_demo.gif"
-    imageio.mimsave(out, comb, duration=0.05, loop=0)
-    print(f"wrote {out} ({n} frames)  SAGE={stats['sage']}/{N}  grounded={stats['grounded']}/{N}")
+    imageio.mimsave(out, comb, duration=0.08, loop=0)
+    print(f"wrote {out} ({len(comb)} frames)  SAGE={stats['sage']}/{N}  grounded={stats['grounded']}/{N}")
 
 
 if __name__ == "__main__":

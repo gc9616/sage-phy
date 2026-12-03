@@ -112,8 +112,9 @@ HTML = f"""<meta charset="utf-8">
 <div id="ui"><select id="scene"></select></div>
 <div id="legend">
   <div><span class="sw" style="background:#5ac878"></span>graspable manipuland</div>
-  <div><span class="sw" style="background:#9698a0"></span>furniture / fixture</div>
-  <div style="margin-top:4px;color:#889">grounded scenes · real SAGE meshes</div>
+  <div><span class="sw" style="background:#e64646"></span>culled by our critic (falls under real physics)</div>
+  <div><span class="sw" style="background:#9698a0"></span>furniture / wall &amp; ceiling fixture</div>
+  <div style="margin-top:4px;color:#889">real SAGE meshes · coloured by the critic</div>
 </div>
 <div id="hint">drag to orbit · scroll to zoom · right-drag to pan</div>
 <script>{js('three.min.js')}</script>

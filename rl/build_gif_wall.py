@@ -50,7 +50,9 @@ HTML = f"""<meta charset="utf-8"><title>SAGE vs SAGE-phy — {len(gifs)} scenes<
     <b>only</b> difference is the object set — <b>left</b> keeps SAGE's full scene, <b>right</b> removes
     the objects our critic flags (those that drift &gt;15&nbsp;cm once physics is real). So any motion you
     see on the left is instability SAGE's static critic certified as fine; the right shows the scene our
-    critic hands back.
+    critic hands back. Wall- and ceiling-mounted fixtures (paintings, clocks, mirrors, sconces) are held
+    static on both sides — they are fixed to the wall in the real scene, so they are not treated as
+    free bodies or counted as fallers.
   </div>
 </header>
 <div class="grid">

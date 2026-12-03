@@ -24,8 +24,8 @@ physics.
 | push (position) | **15% ± 4** | **79% ± 7**  (~5× better) |
 | tip-over (orientation) | **0% ± 0** (impossible) | **100% ± 0** |
 
-Tip-over is 0% under SAGE for *any* policy (random/scripted/trained): the 0.5 rad/s angular cap
-physically forbids the motion.
+Tip-over is 0% under SAGE for *any* policy (random/scripted/trained): the 0.5 **deg/s** angular cap
+physically forbids the motion (confirmed in Isaac — commanding 8 rad/s yields 0.18° in 0.5 s).
 
 **Faithful Isaac Sim confirmation (not the proxy):**
 - Tip battery (12 efforts, 12 directions) on a real SAGE cup: max tilt **6°** under SAGE vs
@@ -35,9 +35,11 @@ physically forbids the motion.
 - As shipped, a scene is frozen (1.9 cm max drift over 2 s); unpinned, 6/19 objects drift up to
   64 cm — the catch-22, both sides.
 
-**Scaled instability (MuJoCo reconstruction, 54 scenes / 2853 objects):** 38% of objects
-fall/fly under real physics; median 40% per scene; 40/54 scenes have ≥25% unstable. (Box
-reconstruction over-penetrates → upper bound; Isaac is the faithful anchor above.)
+**Scaled instability (MuJoCo reconstruction, 53 scenes / 2268 objects):** 21.5% of objects
+fall/fly under real physics; median 20% per scene; 16/53 scenes have ≥25% unstable.
+(Wall/ceiling-mounted fixtures — paintings, artwork, clocks, mirrors, sconces: place_id "wall",
+~20% of objects — are held static as in the real scene, not dropped as free bodies. Box
+reconstruction still over-penetrates slightly → mild upper bound; Isaac is the faithful anchor.)
 
 **Scaled metadata (critic, 53 scenes / 3118 objects):** 48% of objects overlap a neighbour
 (box metric, over-reports), only ~2% are clean usable targets, 45% of scenes have zero usable.

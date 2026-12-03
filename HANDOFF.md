@@ -65,8 +65,10 @@ under both — the kinematic/force pusher always moves the object).
 
 ## Demo-day website — BUILT (`results/web/`, served on localhost:8777)
 Self-contained pages (inlined three.js; no internet), nav-linked (Results · Scene gallery ·
-Instability wall). Serve with `cd results/web && python -m http.server 8777` (file:// is blocked by
-the browser automation tool).
+Instability wall). Serve with `cd results/web && python serve_nocache.py` (file:// is blocked by the
+browser automation tool). Use `serve_nocache.py`, NOT `python -m http.server` — the stock server lets
+the browser cache same-named GIFs, so a re-rendered clip looks stale (wall/instability GIFs keep
+their filenames across re-renders). `serve_nocache.py` sends `Cache-Control: no-store`.
 1. **results.html** (home) — led by the **task battery**: the honest framing that SAGE's frozen
    physics is fine for *translation* tasks (push trains, pick&place executes) but breaks *balance/
    orientation* tasks (stacking is fake-stable, tip-over impossible). Exhibits: **stack_demo.gif**
@@ -90,14 +92,25 @@ The old cannon.js **physics.html** sandbox was DROPPED on request (replaced by t
 `scripts/build_physics_demo.py` remains but is unused.
 
 **The stacking exhibit (`rl/stack_demo.py`).** The demonstration that a stability critic run under
-SAGE's physics certifies the impossible. A 4-block tower takes an identical nudge (at SAGE's own
-0.5 m/s cap): under SAGE's per-step velocity caps + heavy damping the tower cannot be knocked over
-(the caps throttle the rotation a topple needs → 4/4 blocks hold); under grounded physics the same
-nudge topples it (1/4). This is the permanent version of the angular-cap finding — the cap limits
-rotational *rate*, so a static offset still falls eventually, but a *disturbance* is absorbed
-forever. Honest note: the arm cannot cheaply build a precarious stack via IK (tried, too fragile),
-so the tower is pre-built and the demo is the physics *response* to the disturbance, not the stacking
-motion.
+SAGE's physics certifies the impossible. A 4-block tower takes an identical 0.5 m/s nudge: under
+SAGE's physics the tower cannot be knocked over (4/4 blocks hold); under grounded the same nudge
+topples it (1/4). SAGE physics comes from `rl/sage_physics.sage_step` — angular velocity clamped to
+**0.5 deg/s** (SAGE's real `MaxAngularVelocity`, confirmed in Isaac), linear to 0.5 m/s, damping 10,
+**clamped before position integration** (faithful PhysX order). The blocks physically cannot rotate
+fast enough to topple. Tuning note: 0.5 m/s is the minimum impulse that topples the *grounded* tower
+by rotation; gentler bumps leave it standing, and higher friction makes the nudged block drag its
+neighbour *linearly* (which SAGE permits), so 0.5 m/s @ friction 1.0 is the clean operating point.
+Honest note: the arm cannot cheaply build a precarious stack via IK (tried, too fragile), so the
+tower is pre-built and the demo is the physics *response* to the disturbance, not the stacking motion.
+
+**Critical correctness fix (`rl/sage_physics.py`).** An earlier version of every MuJoCo demo clamped
+angular velocity to 0.5 **rad/s** (57× too lenient) and applied the clamp *after* `mj_step` (which
+leaks rotation — a rigid pusher mechanically rotates the object before the clamp). Both were wrong.
+The real cap is 0.5 **deg/s** and PhysX clamps *before* integrating position. `sage_physics.sage_step`
+fixes both; `stack_demo.py` and `arm_flip.py` use it. The force-based PPO env (`env.py`) also had the
+0.5-rad/s value (now corrected); this only makes the tip task harder under SAGE (already 0%) and does
+not touch push, so `fair_results.json` is unaffected. The rigorous rotation proof is the Isaac
+ablation (`results/isaac/ablation.json`: 0.18° at shipped vs 117° with only the angular cap removed).
 
 ## RL (isolated `.venv-rl`; see memory run-heavy-jobs-serially)
 Kept out of the Isaac venv so it can't break Isaac's pins. stable-baselines3 + gymnasium + mujoco
@@ -110,7 +123,15 @@ physics), `rl/fair_study.py` (3-seed cross-eval -> `rl/fair_results.json`), `rl/
 stacking exhibit: tower + identical nudge, SAGE stands vs grounded topples), `rl/arm_flip.py` (the
 training-blocker exhibit: arm pushes a tall object, SAGE won't rotate it / grounded topples — same
 scripted motion, only the object's freejoint is velocity-capped under SAGE),
-`rl/instability_stats.py` (54-scene settle).
+`rl/instability_stats.py` (53-scene settle → 21.5% of objects fall).
+
+**Wall-fixture fix (important for the instability number).** `scene_mjc.is_static` now treats any
+object with `place_id` "wall"/"ceiling" (paintings, artwork, clocks, mirrors, sconces — ~20% of all
+objects) as a static fixture, not a free rigid body. They are bolted to the wall in the real scene;
+leaving them dynamic made them fall in the box reconstruction and inflated the instability rate.
+This dropped the scaled number from 38% to **21.5%** (median per scene 40%→20%, bad scenes
+40/54→16/53). Re-run `rl/instability_stats.py`, `rl/batch_render.py` (wall GIFs), then the page
+builders after any change here.
 Validation anchor: `rl/_validate_cap.py` shows MuJoCo reproduces the Isaac angular-cap split.
 
 ## Faithful Isaac scripts (the defensible anchor, serial GPU)

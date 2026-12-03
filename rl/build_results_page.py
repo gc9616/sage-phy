@@ -112,10 +112,11 @@ HTML = f"""<meta charset="utf-8"><title>SAGE-phy — results</title>
 
   <h2>The flaw, made visible: stacking under a disturbance</h2>
   <div class="vids" style="grid-template-columns:1fr">
-    {vid('stack_demo.gif','Four blocks stacked, then an IDENTICAL nudge at the 0.5 m/s velocity cap. '
-         'Left — SAGE physics: the caps and heavy damping freeze the rotation a topple needs, so the tower '
-         'cannot be knocked over and the static critic certifies it stable. Right — grounded physics: the '
-         'same nudge topples it. A critic run under SAGE physics passes stacks that collapse in the real world.')}
+    {vid('stack_demo.gif','Four blocks stacked, then an IDENTICAL nudge. Left — SAGE physics: angular '
+         'velocity is clamped to 0.5°/s (SAGE’s real MaxAngularVelocity, confirmed in Isaac), so the blocks '
+         'physically cannot rotate fast enough to topple — the tower cannot be knocked over and the static '
+         'critic certifies it stable. Right — grounded physics: the same nudge topples it. A critic run under '
+         'SAGE physics passes stacks that collapse in the real world.')}
   </div>
 
   <div class="cards">
@@ -140,10 +141,11 @@ HTML = f"""<meta charset="utf-8"><title>SAGE-phy — results</title>
   <div class="vids" style="grid-template-columns:1fr">
     {vid('arm_flip.gif','The SAME scripted arm demonstration under each physics. To train a policy you '
          'first need one successful rollout — an expert demo to imitate, or a reward-achieving episode '
-         'for RL. Here the task needs the object to rotate (tip it over). Left — SAGE physics: the '
-         'angular-velocity cap forbids rotation, so the identical push just slides the object; the demo '
-         'never succeeds and there is nothing to learn from. Right — grounded physics: it topples, a '
-         'clean demonstration. This is the real-arm face of the PPO tip result above (0% under SAGE).')}
+         'for RL. Here the task needs the object to rotate (tip it over). Left — SAGE physics: angular '
+         'velocity is clamped to 0.5°/s, so the identical push cannot tip the object — it just stands '
+         'there and the demo never succeeds, so there is nothing to learn from. Right — grounded physics: '
+         'it topples, a clean demonstration. This is the real-arm face of the Isaac ablation and the PPO '
+         'tip result above (0% under SAGE).')}
   </div>
 
   <h2>And once grounded, the scenes are directly usable</h2>
@@ -165,10 +167,12 @@ HTML = f"""<meta charset="utf-8"><title>SAGE-phy — results</title>
   <p class="lead">See the <a href="wall.html" style="color:#7ab7ff">instability wall</a> — all
   {n_scenes} scenes, SAGE (objects fall) vs our fix (stable), side by side.</p>
   <div class="note">Honesty: the policy-learning study uses an abstract single-object MuJoCo env
-  (isolates the physics effect); the instability numbers use a MuJoCo box reconstruction that
-  over-penetrates slightly, so they are an upper bound — Isaac Sim (faithful meshes) confirms the
-  phenomenon, e.g. a tip-over battery of 12 efforts reaches 6° under SAGE vs 178° grounded, and
-  SAGE's own critic certifies objects that then topple 46–60° under real physics.</div>
+  (isolates the physics effect); the instability numbers use a MuJoCo box reconstruction.
+  Wall/ceiling-mounted fixtures (paintings, artwork, clocks, mirrors, sconces — ~20% of objects) are
+  held static, as they are in the real scene, so they are not counted as fallers. The boxes still
+  over-penetrate slightly, so the figure is a mild upper bound — Isaac Sim (faithful meshes) confirms
+  the phenomenon: a tip-over battery reaches 6° under SAGE vs 178° grounded, and SAGE's own critic
+  certifies objects that then topple 46–60° under real physics.</div>
 </main>
 """
 (WEB / "results.html").write_text(HTML, encoding="utf-8")
