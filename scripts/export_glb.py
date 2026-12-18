@@ -13,12 +13,15 @@ objects (the 'after' scene); --highlight colours them red (the 'before' scene).
 """
 import argparse
 import glob
-import math
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
 import trimesh
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from confirm_interpenetration import sage_transform   # full XYZ Euler, SAGE's own convention
 
 from sage_phy import critic
 
@@ -34,7 +37,7 @@ OPEN = ("countertop", "counter", "island", "table", "dining", "desk", "sideboard
 
 
 def is_manipuland(o: dict, by_sid: dict) -> bool:
-    if critic.is_furniture(o.get("type", "")):
+    if critic.is_furniture(o):
         return False
     if o.get("place_id") in ("wall", "ceiling"):   # wall art / clocks / sconces are fixtures, grey
         return False
@@ -89,14 +92,12 @@ def main():
         if not path.exists():
             continue
         m = base_mesh(sid, str(path))
-        # place: yaw about z, then translate to the layout position (position.z = base height)
-        yaw = math.radians((o.get("rotation") or {}).get("z", 0.0))
-        T = trimesh.transformations.rotation_matrix(yaw, [0, 0, 1])
-        p = o.get("position", {})
+        # place: SAGE's full XYZ-Euler transform, then translate to the layout position
+        T = sage_transform(o)
         # +3mm z nudge for manipulands so they don't z-fight / visually sink into tabletops
         # (positions are correct; this is purely to avoid coincident faces in the static render)
-        zlift = 0.003 if is_manipuland(o, by_sid) else 0.0
-        T[:3, 3] = [p.get("x", 0.0), p.get("y", 0.0), p.get("z", 0.0) + zlift]
+        if is_manipuland(o, by_sid):
+            T[2, 3] += 0.003
         m.apply_transform(T)
         color = RED if sid in hi else (GREEN if is_manipuland(o, by_sid) else GREY)
         m.visual = trimesh.visual.ColorVisuals(

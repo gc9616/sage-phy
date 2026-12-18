@@ -134,7 +134,7 @@ def main():
                 continue
             idx_path.write_text(json.dumps(index, indent=1))
         rooms = index[key]["rooms"]
-        match = any(w in r.lower() for r in rooms for w in a.rooms)
+        match = True if not a.rooms else any(w in r.lower() for r in rooms for w in a.rooms)
         print(f"[{i}] {key} rooms={rooms}{'  <- match' if match else ''}")
         if match and not a.scan_only:
             print(f"    downloaded to {download(e, out).relative_to(ROOT)}")

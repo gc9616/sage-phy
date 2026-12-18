@@ -23,28 +23,53 @@ def hand_ee(m, d):
     return d.xpos[hid] + d.xmat[hid].reshape(3, 3) @ GRASP, hid
 
 
-def solve_ik(m, target, q0, iters=400, keep_down=True):
+def solve_ik(m, target, q0, iters=400, keep_down=True, want_yaw=None):
     """Offline 6-DOF IK: find arm joints placing the EE at `target` while keeping the gripper
-    pointing straight down (hand z-axis = world -z), so the fingers can straddle the cube."""
+    pointing straight down (hand z-axis = world -z), so the fingers can straddle the cube.
+
+    `want_yaw`, if given, additionally pins rotation about that down-pointing axis -- without it,
+    "point down" alone leaves azimuth completely unconstrained, so it just falls out of whatever
+    the IK's null space happens to converge to from the warm-start q0 (confirmed directly: a
+    policy's yaw action had literally zero effect on the real end-effector orientation, since the
+    caller previously never passed anything here to constrain it)."""
     d = mujoco.MjData(m)
     d.qpos[:7] = q0
     d.qpos[7:9] = 0.04
     hid = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "hand")
     z_des = np.array([0.0, 0.0, -1.0])
+    if want_yaw is not None:
+        x_des = np.array([np.cos(want_yaw), np.sin(want_yaw), 0.0])
+        y_des = np.cross(z_des, x_des)
     for _ in range(iters):
         mujoco.mj_kinematics(m, d); mujoco.mj_comPos(m, d)
         R = d.xmat[hid].reshape(3, 3)
         p = d.xpos[hid] + R @ GRASP
         perr = target - p
-        # orientation error: rotate current hand z-axis onto -z (small-angle = cross product)
-        oerr = np.cross(R[:, 2], z_des) if keep_down else np.zeros(3)
+        if want_yaw is not None:
+            # full orientation error (down-axis + azimuth), standard sum-of-cross-products form
+            oerr = 0.5 * (np.cross(R[:, 0], x_des) + np.cross(R[:, 1], y_des) + np.cross(R[:, 2], z_des))
+        else:
+            # orientation error: rotate current hand z-axis onto -z (small-angle = cross product)
+            oerr = np.cross(R[:, 2], z_des) if keep_down else np.zeros(3)
         err = np.concatenate([perr, 0.5 * oerr])
         if np.linalg.norm(perr) < 0.002 and (not keep_down or np.linalg.norm(oerr) < 0.01):
             break
         jacp = np.zeros((3, m.nv)); jacr = np.zeros((3, m.nv))
         mujoco.mj_jacBody(m, d, jacp, jacr, hid)
         J = np.vstack([jacp[:, :ARM], jacr[:, :ARM]])
-        dq = J.T @ np.linalg.solve(J @ J.T + 1e-4 * np.eye(6), err)
+        JJT_inv = np.linalg.inv(J @ J.T + 1e-4 * np.eye(6))
+        dq = J.T @ (JJT_inv @ err)
+        if want_yaw is not None:
+            # A fully-pinned 6-DOF target (position + down-axis + azimuth) still leaves the 7-DOF
+            # arm with one redundant DOF; without biasing it, the solver can wander that null
+            # space into extreme, near-joint-limit configurations as the target drifts step to
+            # step (confirmed directly: live rollouts ended in |q|>2.5rad poses in the majority of
+            # episodes under BOTH physics conditions, not something physics-specific). Project a
+            # small pull back toward the warm-start posture q0 into the null space -- this doesn't
+            # change the achieved end-effector position/orientation at all, only which of the
+            # equally-valid joint solutions gets picked.
+            N = np.eye(ARM) - (J.T @ JJT_inv) @ J
+            dq = dq + N @ (0.1 * (q0 - d.qpos[:ARM]))
         d.qpos[:ARM] = np.clip(d.qpos[:ARM] + dq, m.jnt_range[:ARM, 0], m.jnt_range[:ARM, 1])
     return d.qpos[:ARM].copy()
 

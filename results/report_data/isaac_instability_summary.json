@@ -1,0 +1,29 @@
+{
+ "engine": "isaac_sim_real_meshes",
+ "n_scenes": 189,
+ "note": "report MEDIAN (typical case) + fractions; mean is dragged by metre-scale solver-ejection fliers (physically-invalid placements), not citable as a magnitude.",
+ "flagged": {
+  "n": 5988,
+  "median_drift_cm": 0.23,
+  "mean_drift_cm": 74.0,
+  "p90_drift_cm": 7.59,
+  "frac_drift_over_1cm": 0.255,
+  "frac_drift_over_10cm": 0.093,
+  "frac_flier_over_1m": 0.044,
+  "median_tilt_deg": 0.1,
+  "mean_tilt_deg": 9.3,
+  "frac_tilt_over_20deg": 0.104
+ },
+ "clean": {
+  "n": 5446,
+  "median_drift_cm": 0.01,
+  "mean_drift_cm": 32.48,
+  "p90_drift_cm": 0.74,
+  "frac_drift_over_1cm": 0.087,
+  "frac_drift_over_10cm": 0.04,
+  "frac_flier_over_1m": 0.019,
+  "median_tilt_deg": 0.0,
+  "mean_tilt_deg": 3.6,
+  "frac_tilt_over_20deg": 0.044
+ }
+}

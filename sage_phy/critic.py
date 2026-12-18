@@ -26,19 +26,41 @@ import numpy as np
 # Horizontal surfaces an object can rest ON with clearance (a good manipulation target).
 OPEN_SURFACES = ("countertop", "counter", "island", "table", "dining", "desk",
                  "nightstand", "sideboard", "coffee", "bench")
-# Fixtures / furniture never treated as a graspable manipuland.
-FURNITURE = ("cabinet", "countertop", "counter", "island", "table", "fridge", "dishwasher",
-             "oven", "stove", "sink", "trashbin", "stool", "chair", "chandelier", "floor",
-             "wall", "ceiling", "door", "window", "shelf", "sideboard", "desk", "nightstand",
-             "bench", "sofa", "bed", "lamp", "rug")
+# Fixtures / furniture never treated as a graspable manipuland. Plain substring match is safe for
+# these -- no compounding-name collision found (verified across all 222 scenes' distinct type
+# strings).
+FURNITURE = ("cabinet", "fridge", "dishwasher", "oven", "stove", "sink", "trashbin", "stool",
+             "chair", "chandelier", "floor", "wall", "ceiling", "door", "window", "sideboard",
+             "sofa", "bed", "lamp", "rug")
+
+# These 7 keywords are NOT safe as plain substrings: SAGE's naming convention frequently compounds
+# a small manipuland with a nearby furniture surface into one type string with no separator
+# ("bookdesk" = a book ON a desk, "tablet" = an electronic tablet, "shelfbook", "cupcounter",
+# "wineglassisland", "bookbench", "booknightstand2" ...). Confirmed directly: 310 objects
+# dataset-wide were being silently excluded from manipuland analysis as "furniture" through
+# "desk" alone, with the same pattern on table/shelf/bench/island/counter/stand. A keyword match
+# must ALSO clear a per-keyword size gate (max horizontal dimension) found by locating the
+# natural gap between the manipuland cluster (typically <0.3m) and the real-furniture cluster in
+# each keyword's actual size distribution across the dataset.
+SIZE_GATED_KEYWORDS = {
+    "desk": 0.50, "table": 0.46, "shelf": 0.33, "bench": 0.44,
+    "island": 0.39, "counter": 0.44, "stand": 0.49,
+}
 
 EMBED_TOL = 0.01     # object base this far below support top counts as embedded (m)
 OVERLAP_TOL = 0.005  # AABB interpenetration this deep counts as overlap (m)
 
 
-def is_furniture(t: str) -> bool:
-    t = t.lower()
-    return any(f in t for f in FURNITURE)
+def is_furniture(o: dict) -> bool:
+    t = (o.get("type") or "").lower()
+    if any(f in t for f in FURNITURE):
+        return True
+    d = o.get("dimensions") or {}
+    max_dim = max(d.get("width", 0.0), d.get("length", 0.0))
+    for kw, thresh in SIZE_GATED_KEYWORDS.items():
+        if kw in t:
+            return max_dim >= thresh
+    return False
 
 
 def _hbox(o: dict):
@@ -104,7 +126,7 @@ def scene_verdicts(layout: dict, graspable_max: float = 0.10) -> list[ObjectVerd
     for room in layout.get("rooms", []):
         byid = {o["id"]: o for o in room.get("objects", [])}
         for o in room.get("objects", []):
-            if is_furniture(o["type"]):
+            if is_furniture(o):
                 continue
             parent = byid.get(o.get("place_id", ""))
             ptype = parent["type"] if parent else (o.get("place_id") or "floor")

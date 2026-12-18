@@ -13,7 +13,7 @@ SCENE = sys.argv[1] if len(sys.argv) > 1 else "data/sage/scenes/20251213_033758_
 be = IsaacBackend(load_config())
 be.load_scene(SCENE)                     # SAGE's unmodified loader; shipped params intact
 layout = json.loads(open(SCENE).read())
-ids = [o["id"] for r in layout["rooms"] for o in r["objects"] if not critic.is_furniture(o["type"])]
+ids = [o["id"] for r in layout["rooms"] for o in r["objects"] if not critic.is_furniture(o)]
 
 be.sim.play()
 be.sim.step(render=False)

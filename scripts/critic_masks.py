@@ -14,7 +14,7 @@ MOVE_THRESH, ROT_THRESH, STEPS = 0.20, 8.0, 120     # SAGE's critic criteria
 
 be = IsaacBackend(load_config())
 layout = json.loads(open(SCENE).read())
-ids = [o["id"] for r in layout["rooms"] for o in r["objects"] if not critic.is_furniture(o["type"])]
+ids = [o["id"] for r in layout["rooms"] for o in r["objects"] if not critic.is_furniture(o)]
 
 def settle_measure(mode):
     be.load_scene(SCENE, fresh=True)

@@ -42,7 +42,7 @@ def build(scene, config, target_type, cull_ids):
 
     def ncount(c):
         cp = np.array([c["position"]["x"], c["position"]["y"]])
-        return sum(1 for o in objs if o["id"] != c["id"] and not is_furniture(o["type"])
+        return sum(1 for o in objs if o["id"] != c["id"] and not is_furniture(o)
                    and np.linalg.norm(np.array([o["position"]["x"], o["position"]["y"]]) - cp) < 0.3)
     target = max(picks, key=ncount)
     tp = np.array([target["position"]["x"], target["position"]["y"]])
@@ -54,7 +54,7 @@ def build(scene, config, target_type, cull_ids):
                  f'<geom type="cylinder" size="{radius} {thz*0.95}" '
                  f'mass="{max(target.get("mass",0.15),0.05)}" rgba="0.3 0.85 0.5 1"/></body>')
     for o in objs:
-        if o["id"] == target["id"] or is_furniture(o["type"]):
+        if o["id"] == target["id"] or is_furniture(o):
             continue
         od = o["dimensions"]
         if od["height"] > 0.18:          # skip tall context objects (bottles/stands) that would

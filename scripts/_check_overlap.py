@@ -20,7 +20,7 @@ be.load_scene(LAYOUT)
 from pxr import Usd, UsdGeom
 
 L = json.load(open(LAYOUT))
-ids = [o["id"] for r in L["rooms"] for o in r["objects"] if not critic.is_furniture(o["type"])]
+ids = [o["id"] for r in L["rooms"] for o in r["objects"] if not critic.is_furniture(o)]
 types = {o["id"]: o["type"] for r in L["rooms"] for o in r["objects"]}
 
 

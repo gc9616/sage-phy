@@ -20,6 +20,15 @@ Two correctness points this module gets right (earlier demos got both wrong):
 
 Use `sage_step` for the SAGE side and `mujoco.mj_step` for grounded, so the ONLY difference between
 the two is SAGE's clamp. Keep the model timestep small (<=0.002) for the explicit update's stability.
+
+LIMITATION (do not present as a SAGE feature): this clamp also caps the velocity that pushes
+overlapping geoms APART, so under a hard, sustained push a rigid pusher can penetrate / "phase
+through" an object (measured ~5 cm for the tall box). That is an ARTIFACT of this simplified stepper
+-- the real SAGE loader sets MaxDepenetrationVelocity(50.0), so PhysX separates overlapping objects
+at up to 50 m/s and they do NOT phase through. The rotation clamp (the thing we actually demonstrate)
+is faithful; the contact-penetration behaviour is not, so never use the phasing as evidence. SAGE's
+real contact problems are elsewhere and faithful: friction 1e20 is clamped away by PhysX, and objects
+are authored interpenetrating (up to ~5.5 cm, mesh-confirmed).
 """
 import numpy as np
 import mujoco

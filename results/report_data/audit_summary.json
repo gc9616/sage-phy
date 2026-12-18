@@ -1,0 +1,9 @@
+{
+ "n_scenes": 222,
+ "total_manipulands": 13993,
+ "pct_overlapping": 42.56,
+ "pct_embedded": 23.58,
+ "pct_usable_targets": 2.54,
+ "scenes_with_zero_usable": 105,
+ "mean_manipulands_per_scene": 63.0
+}

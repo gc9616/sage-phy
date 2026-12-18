@@ -41,7 +41,7 @@ HTML = f"""<meta charset="utf-8"><title>SAGE vs SAGE-phy — {len(gifs)} scenes<
     <span class="key"><span class="sw" style="background:#2a7d4e"></span>SAGE-phy (critic-flagged objects removed)</span>
   </div>
   <div class="cond">
-    <b>How to read this.</b> SAGE certifies every scene as statically stable — but that check runs under
+    SAGE certifies every scene as statically stable — but that check runs under
     SAGE's own <b>non-physical</b> physics (friction 10²⁰, damping 10, a 0.5&nbsp;m/s velocity cap) that
     freezes everything in place. Here we drop that frozen physics and let each scene <b>settle under
     ordinary, realistic physics</b> instead.<br>
@@ -52,7 +52,17 @@ HTML = f"""<meta charset="utf-8"><title>SAGE vs SAGE-phy — {len(gifs)} scenes<
     see on the left is instability SAGE's static critic certified as fine; the right shows the scene our
     critic hands back. Wall- and ceiling-mounted fixtures (paintings, clocks, mirrors, sconces) are held
     static on both sides — they are fixed to the wall in the real scene, so they are not treated as
-    free bodies or counted as fallers.
+    free bodies or counted as fallers.<br>
+    <b>Why boxes, not the real meshes:</b> every object here is a box sized to its layout dimensions,
+    not its actual mesh. That's not a hardware limit — Isaac Sim handles the real meshes fine for a
+    single scene (that's what the plate-falling clip and the ablations use). It's a speed tradeoff at
+    this scale: a box needs no prep, since its dimensions are already in SAGE's own layout file, and
+    settling one scene this way takes a fraction of a second. The real meshes across all 2,268 objects
+    here have never been converted into collision shapes MuJoCo can use — that conversion (one-time,
+    per object) is what we skipped to be able to settle, cull, train, and render 53 scenes instead of
+    one. The cost: boxes over-approximate the real geometry, so this figure is a mild upper bound —
+    see the Isaac faithfulness check (6 of 19 movers before cull, 0 of 13 after) for the real-mesh number
+    on one scene.
   </div>
 </header>
 <div class="grid">

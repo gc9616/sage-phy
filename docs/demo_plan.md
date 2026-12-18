@@ -51,8 +51,10 @@ reconstruction still over-penetrates slightly → mild upper bound; Isaac is the
   identical nudge → SAGE tower stands (caps forbid the topple), grounded topples; (b) **arm_flip** —
   the same scripted arm push on a tall object, SAGE leaves it upright / grounded topples it, framed as
   the training blocker ("no successful demonstration can even be collected in SAGE"). Then the PPO
-  2×2 tables (quantitative backing), the usability arm clips (real SAGE shaker grasp + pick&place),
-  and instability stats. The old invisible-force PPO eval gifs were dropped as unintuitive.
+  2×2 tables (quantitative backing) and an **embodied-pusher** version (a visible hand the policy
+  drives, faithful SAGE physics; `pusher_tip.gif` + a tip 2×2: train-grounded→grounded 100%,
+  train-SAGE→grounded 50%±50, 0% deployed under SAGE), the usability arm clips (real SAGE shaker
+  grasp + pick&place), and instability stats. The old invisible-force PPO eval gifs were dropped.
 - **viewer.html** — interactive 3D gallery of the grounded scenes (real SAGE meshes, green
   manipulands / grey furniture; drag to orbit, dropdown to switch).
 - **wall.html** — the 50-scene instability wall: each scene settled under real physics, SAGE

@@ -116,6 +116,35 @@ def highlight_red(stage, prim_paths):
             UsdShade.MaterialBindingAPI(prim).Bind(mat)
 
 
+def highlight_multi(stage, specs):
+    """Tint each prim its own colour, optionally with opacity<1 (glass-like, UsdPreviewSurface)
+    so one object can be made see-through to reveal what pokes through it.
+    specs: list of (prim_path, (r,g,b), opacity) -- e.g. one object solid, one transparent."""
+    from pxr import Gf, Sdf, UsdShade
+    for i, (path, color, opacity) in enumerate(specs):
+        mat = UsdShade.Material.Define(stage, f"/World/_hl_multi_{i}")
+        sh = UsdShade.Shader.Define(stage, f"/World/_hl_multi_{i}/S")
+        sh.CreateIdAttr("UsdPreviewSurface")
+        sh.CreateInput("diffuseColor", Sdf.ValueTypeNames.Color3f).Set(Gf.Vec3f(*color))
+        sh.CreateInput("emissiveColor", Sdf.ValueTypeNames.Color3f).Set(
+            Gf.Vec3f(*[c * 0.35 for c in color]))
+        # fully rough, non-metallic, zero specular -- otherwise RTX's default specular lobe can
+        # mirror-reflect the dark surroundings and make the front face look black at close range
+        # (edges still glow via the diffuse colour, which looked like a lighting bug but wasn't).
+        sh.CreateInput("roughness", Sdf.ValueTypeNames.Float).Set(1.0)
+        sh.CreateInput("metallic", Sdf.ValueTypeNames.Float).Set(0.0)
+        sh.CreateInput("useSpecularWorkflow", Sdf.ValueTypeNames.Int).Set(1)
+        sh.CreateInput("specularColor", Sdf.ValueTypeNames.Color3f).Set(Gf.Vec3f(0.0, 0.0, 0.0))
+        if opacity < 1.0:
+            sh.CreateInput("opacity", Sdf.ValueTypeNames.Float).Set(float(opacity))
+            sh.CreateInput("opacityThreshold", Sdf.ValueTypeNames.Float).Set(0.0)
+        mat.CreateSurfaceOutput().ConnectToSource(sh.ConnectableAPI(), "surface")
+        prim = stage.GetPrimAtPath(path)
+        if prim and prim.IsValid():
+            prim.ApplyAPI(UsdShade.MaterialBindingAPI)
+            UsdShade.MaterialBindingAPI(prim).Bind(mat)
+
+
 def run_scene(be, args):
     be.load_scene(args.layout)
     cam_path = add_lighting_and_camera(be.stage, args.eye, args.target)

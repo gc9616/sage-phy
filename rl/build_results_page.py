@@ -47,6 +47,29 @@ def table(task):
       <th>eval: SAGE</th><th>eval: Grounded (real)</th></tr>{rows}</table>"""
 
 
+pusher = load("rl/pusher_results.json")
+
+
+def ptable(task):
+    g = pusher.get(task, {})
+    if not g:
+        return ""
+    rows = ""
+    for tr in ("sage", "grounded"):
+        cells = ""
+        for ev in ("sage", "grounded"):
+            c = g.get(tr, {}).get(ev, {})
+            m = c.get("mean", 0) * 100
+            s = c.get("std", 0) * 100
+            hi = "best" if (tr == "grounded" and ev == "grounded") else ""
+            lo = "bad" if (tr == "sage" and ev == "grounded") else ""
+            cells += f'<td class="{hi}{lo}">{m:.0f}% <span class="sd">±{s:.0f}</span></td>'
+        label = "train in SAGE" if tr == "sage" else "train grounded (ours)"
+        rows += f"<tr><th>{label}</th>{cells}</tr>"
+    return f"""<table class="grid"><tr><th></th>
+      <th>eval: SAGE</th><th>eval: Grounded (real)</th></tr>{rows}</table>"""
+
+
 def vid(name, cap):
     if not (WEB / name).exists():
         return ""
@@ -93,7 +116,7 @@ HTML = f"""<meta charset="utf-8"><title>SAGE-phy — results</title>
   angular-velocity cap physically forbids that motion. Our fix (cull what falls under real
   physics, then ground the parameters) is a cheap, drop-in layer that restores it.</p>
 
-  <h2>Task battery: which tasks survive SAGE's physics?</h2>
+  <h2>Task list: which tasks survive SAGE's physics?</h2>
   <table class="grid report">
     <tr><th>Task</th><th>Needs…</th><th>Under SAGE physics</th><th>Verdict</th></tr>
     <tr><th>Push to target</th><td>translation</td>
@@ -107,10 +130,10 @@ HTML = f"""<meta charset="utf-8"><title>SAGE-phy — results</title>
       <td>0% success for any policy — the angular cap forbids it (0.2° vs 117°)</td>
       <td class="no">✗ impossible</td></tr>
   </table>
-  <div class="note">The split is not about our RL code — it is the physics. Translation survives
-  SAGE's caps; rotation and balance do not. Static stability is the wrong readiness bar.</div>
+  <div class="note">Translation survives SAGE's caps; rotation and balance do not. Static
+  stability is the wrong readiness bar.</div>
 
-  <h2>The flaw, made visible: stacking under a disturbance</h2>
+  <h2>Stacking under a disturbance</h2>
   <div class="vids" style="grid-template-columns:1fr">
     {vid('stack_demo.gif','Four blocks stacked, then an IDENTICAL nudge. Left — SAGE physics: angular '
          'velocity is clamped to 0.5°/s (SAGE’s real MaxAngularVelocity, confirmed in Isaac), so the blocks '
@@ -133,9 +156,23 @@ HTML = f"""<meta charset="utf-8"><title>SAGE-phy — results</title>
   <h2>Policy learning (PPO, 3 seeds) — success rate, train × eval physics</h2>
   <b>Push (position task)</b> {table('push')}
   <b style="display:block;margin-top:14px">Tip-over (orientation task)</b> {table('tip')}
-  <div class="note">Green = our fix (train &amp; eval grounded). Red = train on SAGE, deploy on
-  real physics — the sim2real gap. Tip is 0% under SAGE for <i>any</i> policy: the angular-velocity
-  cap physically forbids the motion.</div>
+  <div class="note">Tip is 0% under SAGE for <i>any</i> policy — the angular-velocity cap physically
+  forbids the motion. The red cell is the cost of training on SAGE and deploying on real physics.</div>
+
+  <h2>The same result with an embodied agent (a visible hand)</h2>
+  <p class="lead">The study above uses an abstract force to isolate the physics. Here the policy
+  instead drives a <b>visible hand</b> that must make contact to move the box.</p>
+  <div class="vids" style="grid-template-columns:1fr;max-width:480px">
+    {vid('pusher_tip_grounded.gif','Our fix: a PPO policy drives the hand to tip the box, and it '
+         'succeeds every time on grounded physics (100%). Under SAGE physics the same task is '
+         'impossible — the 0.5°/s cap forbids the rotation (0%, in the table below).')}
+  </div>
+  {('<b>Tip-over — embodied PPO (2 seeds)</b>' + ptable('tip')) if ptable('tip') else ''}
+  <div class="note">A policy <b>trained in SAGE reaches only ~50% on real physics</b>, half of the
+  <b>100%</b> from training on grounded — SAGE never let it learn to rotate. And <b>deploying under
+  SAGE is ~0% for every task</b> (tip and even push): the 0.5°/s cap plus heavy linear + angular
+  damping leave the object too frozen to manipulate in a normal episode. SAGE breaks manipulation at
+  <i>both</i> ends — you can't train in it, and you can't run in it.</div>
 
   <h2>Why you cannot train in SAGE — the blocker on a real arm</h2>
   <div class="vids" style="grid-template-columns:1fr">
@@ -166,13 +203,11 @@ HTML = f"""<meta charset="utf-8"><title>SAGE-phy — results</title>
   </div>
   <p class="lead">See the <a href="wall.html" style="color:#7ab7ff">instability wall</a> — all
   {n_scenes} scenes, SAGE (objects fall) vs our fix (stable), side by side.</p>
-  <div class="note">Honesty: the policy-learning study uses an abstract single-object MuJoCo env
-  (isolates the physics effect); the instability numbers use a MuJoCo box reconstruction.
-  Wall/ceiling-mounted fixtures (paintings, artwork, clocks, mirrors, sconces — ~20% of objects) are
-  held static, as they are in the real scene, so they are not counted as fallers. The boxes still
-  over-penetrate slightly, so the figure is a mild upper bound — Isaac Sim (faithful meshes) confirms
-  the phenomenon: a tip-over battery reaches 6° under SAGE vs 178° grounded, and SAGE's own critic
-  certifies objects that then topple 46–60° under real physics.</div>
+  <div class="note">Method: the policy-learning study uses an abstract single-object MuJoCo env;
+  the instability numbers use a MuJoCo box reconstruction with wall/ceiling fixtures held static (as
+  in the real scene). The boxes over-penetrate slightly, so the figure is a mild upper bound. Isaac
+  Sim (faithful meshes) confirms it independently: a tip-over battery reaches 6° under SAGE vs 178°
+  grounded, and SAGE's own critic certifies objects that then topple 46–60° under real physics.</div>
 </main>
 """
 (WEB / "results.html").write_text(HTML, encoding="utf-8")

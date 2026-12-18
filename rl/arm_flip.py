@@ -146,6 +146,7 @@ def main():
     pad = np.full((h, 10, 3), 20, np.uint8)
     comb = [np.hstack([L[i], pad, G[i]]) for i in range(n)]
     comb = comb[::2]               # subsample to keep the web gif light
+    comb = comb[:-40]              # drop the tail where the arm retracts off-frame (looks like it flies off)
     out = ROOT / "results/web/arm_flip.gif"
     imageio.mimsave(out, comb, duration=0.08, loop=0)
     print(f"wrote {out} ({len(comb)} frames)  SAGE={stats['sage']:.0f}deg  grounded={stats['grounded']:.0f}deg")
