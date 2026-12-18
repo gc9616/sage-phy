@@ -76,7 +76,7 @@ SAGE's exact per-object parameters, from its loader `data/sage/kits/isaacsim_uti
   **0.18° in 0.5 s** under shipped physics; lifting *only* the angular cap → **117°** (vs 120° fully
   grounded). Removing the linear cap or damping alone leaves it frozen (0.18°) — so the angular cap
   is the sole culprit. A 90° turn under shipped physics takes ~3 minutes.
-- MuJoCo reproduction of the angular cap is cross-validated against Isaac (`rl/_validate_cap.py`).
+- MuJoCo reproduction of the angular cap is cross-validated against Isaac (`rl/archive/_validate_cap.py`).
 - **The two parameters we don't model faithfully (depenetration 50, friction 1e20) both make real
   SAGE *more* frozen than our reproduction**, not less: real SAGE separates overlaps faster AND
   forbids sliding (1e20 friction ≈ no slide). So our SAGE results are a **conservative lower bound**
@@ -84,7 +84,7 @@ SAGE's exact per-object parameters, from its loader `data/sage/kits/isaacsim_uti
 
 **Data:** `results/isaac/ablation.json` (shipped / −damping / −lin_cap / −ang_cap / grounded, each
 [final angular vel, degrees rotated in 0.5 s]); SAGE parameters in `data/sage/kits/isaacsim_utils.py`
-(lines 198–226); MuJoCo-vs-Isaac cap cross-validation in `rl/_validate_cap.py`.
+(lines 198–226); MuJoCo-vs-Isaac cap cross-validation in `rl/archive/_validate_cap.py`.
 
 ### B.1 Mass & friction audit (the proposal's original RQ1 — two honest NULL-ish results)
 These are the audit deliverables from the original proposal (friction F0 test + ABO mass
@@ -415,7 +415,7 @@ physics is unsuitable for anything involving object dynamics or manipulation.
 - `configs/objects.json` + `data/abo_densities.json` — §B.1 per-object masses/ranges + ABO density percentiles.
 - `data/sage/kits/isaacsim_utils.py` (L198–226) — §B SAGE's exact physics parameters (source of truth).
 - `results/interpenetration.json` + `results/isaac/interp_*` renders — §A mesh interpenetration (max 2.9 cm; worst rendered 10 cm).
-- `rl/_validate_cap.py` — §B MuJoCo-vs-Isaac cap cross-validation.
+- `rl/archive/_validate_cap.py` — §B MuJoCo-vs-Isaac cap cross-validation.
 - `results/slotscene_rebuild/seed9000_strip.png` (grounded ✓) & `seed9000_sage_strip.png` (SAGE ✗) — §C in-scene renders.
 
 **Traced diagnostics (in-session, not persisted as CSVs — corroborating, not headline):** the §E
@@ -472,7 +472,7 @@ Implemented in `sage_phy/critic.py`, run over all 222 local SAGE layouts.
 - **MuJoCo reproduction (`rl/sage_physics.py`).** `sage_step` post-processes `qvel` each substep:
   clip linear speed to `LIN_CAP = 0.5`, clip angular speed to `ANG_CAP = radians(0.5)`, then apply
   damping `qvel *= max(0, 1 − ANG_DAMP·dt)` with `ANG_DAMP = 10`. Cross-validated against Isaac in
-  `rl/_validate_cap.py`. This is the exact stepper used for all MuJoCo "sage" conditions below.
+  `rl/archive/_validate_cap.py`. This is the exact stepper used for all MuJoCo "sage" conditions below.
 - **Faithfulness boundary:** the angular cap is faithful (Isaac-validated). Our single-cap stepper
   also throttles contact depenetration (real SAGE uses 50), so contact-separation behavior is NOT
   faithful (see §E) — excluded from all cited magnitudes.

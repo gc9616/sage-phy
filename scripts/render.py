@@ -8,7 +8,7 @@ experiments themselves run with rendering off. Two modes:
             you can see which objects were only held in place by non-physical parameters.
   push   -- the real push primitive on one object (from configs/objects.json), to confirm
             the pusher contacts the object at COM height and slides it -- not float near the
-            world origin (the frame bug fixed in backends/isaac.py; see docs/isaac_setup.md).
+            world origin (the frame bug fixed in backends/isaac.py; see docs/setup.md).
 
     python scripts/render.py scene --layout data/sage/scenes/<s>/layout_<id>.json \
         --eye 3.2 2.4 1.55 --target 0.3 2.1 1.25 --out myscene [--explode]

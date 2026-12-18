@@ -2,13 +2,36 @@
 
 CS 6672 final project.
 
-> **Direction (demo day):** SAGE generates simulation-ready scenes cheaply and certifies them
+> ## ⚠️ Status (Dec 2026) — read this first
+> **The project pivoted from the original proposal plan, and the repo was reorganized.** The
+> single source of truth for current results, numbers, methods, and data locations is
+> **[docs/findings_summary.md](docs/findings_summary.md)** (§M = detailed methods, §N = exactly what
+> changed vs. the proposal and why).
+>
+> **Why we moved on from the plan described below:** the proposal centered on an ABO mass/friction
+> grounding + push/lift **transfer-gap** study (E1/E2). The Stage-1 audit then came back *against*
+> its own hypotheses — SAGE's masses are 95 % plausible and friction is moot for sliding (damping
+> dominates) — so **mass/friction were not the problem.** The dominant non-physical setting is the
+> **0.5 °/s angular-velocity cap**, so the work pivoted to: a scene manipulation-readiness audit
+> (222 scenes), the angular-cap mechanism (Isaac-validated), **behaviour-cloned stacking vs. slotting**
+> (translation survives the cap, rotation is impossible), and an **Isaac real-mesh instability** sweep
+> (189 scenes). The `sage_phy` E1/E2/push-lift pipeline and the PPO results below were **not the final
+> line of evidence**; they are retained here for history, not deleted.
+>
+> **Repo reorg (Dec 2026):** `rl/` was pruned from 53 to the 12 live modules; the ~41 abandoned
+> experiment scripts now live in **`rl/archive/`** (see its README); abandoned PPO `.zip` checkpoints
+> and scratch/backups were removed (recoverable from git history). The former `HANDOFF.md`,
+> `demo_plan.md`, `TESTING.md`, and `isaac_setup.md` were **consolidated** into
+> **[docs/project_history.md](docs/project_history.md)** (narrative) and **[docs/setup.md](docs/setup.md)**
+> (bring-up). Current file layout is in **[Layout](#layout)** below.
+
+> **Direction (demo day) — original framing, superseded by findings_summary.md:** SAGE generates simulation-ready scenes cheaply and certifies them
 > with a **static-stability critic** — but that critic runs under SAGE's own non-physical physics
 > (friction 10²⁰, damping 10, a 0.5 m/s cap), which freezes everything and passes scenes whose
 > objects are interpenetrating. **Static stability is the wrong bar for embodied AI.** We define
 > *manipulation-readiness*, build a cheap critic + repair that catches what SAGE's misses (no API
 > cost), and show that training a policy in an ungrounded scene silently corrupts it. The full
-> plan is in **[docs/demo_plan.md](docs/demo_plan.md)**.
+> plan is in **[docs/project_history.md](docs/project_history.md)** (Phase 1).
 
 The three stages below are the supporting evidence (audit → ground → consequence); the critic,
 repair, and trainable env built on top are the contribution. SAGE-10k ships **non-physical**
@@ -29,36 +52,50 @@ holds or slips on the ratio of mass to friction. See `docs/proposal.pdf` for the
 
 ## Layout
 
+Current structure (after the Dec 2026 reorg). Read top-to-bottom: docs → package → RL code →
+scripts → data/configs → results.
+
 ```
-configs/default.toml          all constants (shipped params, push/lift bands, E1/E2 grids)
-configs/objects.example.json  synthetic objects for analytic pipeline tests
-configs/objects.json          real selected SAGE objects (built via scripts/select_scenes.py)
-sage_phy/
-  closed_form.py   reference physics: d = s + v²/(2·μe·g); damped slide ≤ v/c; 2·μe·F ≥ m(g+a)
-  sources.py       the 7 property sources and how each resolves an object's mass/friction
-  physics_usd.py   physics loader: bind material, set mass/damping, read back, verify
+docs/
+  findings_summary.md   CANONICAL results, numbers, methods (§M), proposal-coverage (§N)
+  project_history.md    chronological narrative: proposal → PPO/demo era → pivot → current
+  setup.md              Isaac Sim 5.0 install, pins, D3D12, geometry-frame, gates G1–G4, HW caveat
+  proposal.pdf          the original research proposal (immutable)
+
+sage_phy/               the audit/critic package (Python 3.11 / .venv)
+  critic.py        manipulation-readiness critic: metadata tier + grounded_settle (Isaac) + cull
   abo.py           ABO listings → density P5/P50/P95 per category
-  plausibility.py  below/within/above a range; ALDE and APE mass-error metrics
-  assigner.py      write a layout copy annotated with material_class, mass_range, friction, ...
-  primitives.py    push / lift scoring and failure categories
-  experiments.py   F0, calibration, E1, E2 episode generation + controller selection
-  runner.py        resumable JSONL episode runner (re-launch skips finished episodes)
-  analysis.py      E1 share outside the success region (Wilson); E2 gaps (bootstrap over objects)
+  plausibility.py  SAGE mass vs ABO range: below/within/above, ALDE/APE
   backends/        analytic (closed form, no GPU) and isaac (Isaac Sim 5.0)
-scripts/check_isaac.py    gate G1: Isaac Sim runs headless
-scripts/fetch_scenes.py   download SAGE kits + scenes by room type (range-reads layout JSON to search)
-scripts/select_scenes.py  rank scenes / pick objects: reject support-embedding + object overlap
-scripts/render.py         render stills/clips of a scene or a push (visual checks + demo)
-docs/isaac_setup.md       Isaac Sim 5.0 on Windows: install, pins, D3D12, SAGE's frame convention
-docs/proposal.pdf         the full research proposal and 12-day plan
-report/                   demo images: scene quality + the push-pipeline fix, with a README
-TESTING.md                desktop checklist, gate by gate
-HANDOFF.md                current project state and next steps
-tests/                    unit + end-to-end tests (analytic backend; USD loader test needs usd-core)
+  (sources.py, physics_usd.py, assigner.py, experiments.py, runner.py, analysis.py,
+   closed_form.py — the proposal-era E1/E2 pipeline; kept, not the final evidence — see history)
+
+rl/                     MuJoCo arm/BC code (.venv-rl) — 12 LIVE modules:
+  real_slot_scene_env.py / bc_slot_scene.py   in-scene slotting task + scripted expert + BC
+  real_scene_env.py / script_real_scene_stack.py / bc_stack.py   in-scene stacking
+  real_book_slot_env.py / bc_book_slot.py     bare-table slotting
+  arm_stack_full_scene.py   reconstruct a real SAGE scene in MuJoCo (+ visual_clutter render mode)
+  scene_mjc.py              SAGE layout → MuJoCo (is_furniture, auto_cull)
+  sage_physics.py           faithful reproduction of SAGE's velocity caps (sage_step)
+  arm_demo.py / arm_gripper_env.py   Franka IK + grasp constants
+  ckpt/*.pt                 BC checkpoints (LFS)
+  franka/                   Franka assets (meshes, LFS)
+  archive/                  ~41 abandoned experiments (PPO, pushers, diag, old renderers) — see its README
+
+scripts/                collect_report_data.py, collect_slotscene_data.py, isaac_instability_accum.py,
+                        build_slotscene_contrast.py, check_isaac.py, select_scenes.py, render.py, …
+
+configs/                default.toml (constants), objects.json (20 selected objects + ABO ranges)
+data/                   abo_densities.json, materials.csv, README.md  (inputs; data/sage/* git-ignored)
+results/
+  report_data/          all report CSVs/JSONs (the numbers)
+  report_figures_isaac/ curated faithful Isaac real-mesh figures + captions
+  slotscene_rebuild/    policy/task renders (grounded success, SAGE fail, full-scene)
+  web/                  self-contained demo-day site (10 pages, LFS)
+tests/                  unit + end-to-end (analytic backend; USD loader test needs usd-core)
 ```
 
-Every path in the code, configs and object files resolves against the **repo root**, whatever
-the working directory. `data/sage/kits` (SAGE's loader) and `data/sage/scenes` are fetched by
+Every path resolves against the **repo root**. `data/sage/kits` and `data/sage/scenes` are fetched by
 `scripts/fetch_scenes.py` and git-ignored; `SAGE_KITS` overrides the kits location.
 
 ## Setup
@@ -73,8 +110,8 @@ python -m sage_phy g4          # gate G4 against the closed-form reference
 
 **GPU desktop** — Isaac Sim 5.0, headless. The install and its non-obvious fixes (Python 3.11
 venv, `pypi.nvidia.com` wheels, dependency pins, D3D12 vs Vulkan, EULA env var, the xatlas
-import-order crash) are documented in **[docs/isaac_setup.md](docs/isaac_setup.md)**; the
-step-by-step checklist is in **[TESTING.md](TESTING.md)**.
+import-order crash) are documented in **[docs/setup.md](docs/setup.md)**; the
+step-by-step checklist is in **[docs/setup.md](docs/setup.md)**.
 
 ## Run order (and why each step gates the next)
 
@@ -109,7 +146,7 @@ useless for a clean push/lift. `scripts/select_scenes.py` scores support-embeddi
 object-object overlap and keeps graspable objects on open surfaces. See `report/` for the
 visual before/after.
 
-## Results (see [docs/demo_plan.md](docs/demo_plan.md))
+## Results &mdash; SUPERSEDED (PPO/demo era; see [docs/findings_summary.md](docs/findings_summary.md) for current)
 
 **Headline (PPO, 3 seeds): grounding SAGE's physics makes scenes trainable.**
 - Push (position task): train-on-SAGE 15% vs train-on-grounded **79%** under real physics (~5×).
@@ -122,7 +159,7 @@ visual before/after.
   static, as they are in the real scene); the fix culls the fallers + grounds params.
 
 **Validated on Isaac Sim 5.0 (D3D12, headless):** G1 gate; Stage-1 readback audit (friction 10²⁰,
-damping 10, caps 0.5); push physical after the geometry-frame fix (`docs/isaac_setup.md`); 23 tests.
+damping 10, caps 0.5); push physical after the geometry-frame fix (`docs/setup.md`); 23 tests.
 
 **Demo-day website** (`results/web/`, 3 nav-linked self-contained pages): `results.html` (the
 task battery — translation tasks survive SAGE, stacking/tip-over do not — led by the stacking
@@ -143,6 +180,6 @@ seeds, the full E1/E2 property-source sweeps and the lift primitive.
   applied with `MaterialAPI` directly on each mesh prim (no bound material), damping 10,
   velocity caps 0.5 m/s and 0.5 **deg/s**. It also bakes geometry into world-space verts with
   an identity body frame — the convention the backend has to account for
-  (`docs/isaac_setup.md`). The grounded loader binds a material and overwrites the direct value.
+  (`docs/setup.md`). The grounded loader binds a material and overwrites the direct value.
 - **Shared test set.** Every E2 source is evaluated on the same held-out objects, sampled with
   seeds that don't depend on the source, so the comparison is fair.
