@@ -16,6 +16,9 @@
 *.usda  filter=lfs diff=lfs merge=lfs -text
 *.usdc  filter=lfs diff=lfs merge=lfs -text
 
+# Self-contained demo-site pages (multi-MB, assets embedded as base64) -> treat as binary
+*.html  filter=lfs diff=lfs merge=lfs -text
+
 # Model checkpoints / binary arrays
 *.pt    filter=lfs diff=lfs merge=lfs -text
 *.pth   filter=lfs diff=lfs merge=lfs -text
