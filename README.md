@@ -60,6 +60,7 @@ docs/
   findings_summary.md   CANONICAL results, numbers, methods (§M), proposal-coverage (§N)
   project_history.md    chronological narrative: proposal → PPO/demo era → pivot → current
   setup.md              Isaac Sim 5.0 install, pins, D3D12, geometry-frame, gates G1–G4, HW caveat
+  improved_harness.md   design: a manipulation-readiness MCP critic for SAGE (closing the loop)
   proposal.pdf          the original research proposal (immutable)
 
 sage_phy/               the audit/critic package (Python 3.11 / .venv)
