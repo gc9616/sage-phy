@@ -28,7 +28,7 @@ substring bug that had been misclassifying ~1,628 small objects — `bookdesk`, 
 | scenes with **zero** usable targets | **105 / 222 (47 %)** |
 
 - Objects are authored interpenetrating by measurable mesh depth: **max 2.9 cm** across the 10
-  mesh-audited scenes (`results/interpenetration.json`), with individual rendered+measured cases
+  mesh-audited scenes (`results/report_data/interpenetration.json`), with individual rendered+measured cases
   ranging **1.2 → 10.0 cm** (the worst being a candle-holder embedded in a shelf;
   `results/isaac/interp_*_{1.2,1.7,3.1,10.0}cm_*.png`).
 - Under realistic physics (SAGE's pinning removed — friction 1e20 + heavy damping), embedded /
@@ -36,7 +36,7 @@ substring bug that had been misclassifying ~1,628 small objects — `bookdesk`, 
 - These are pure geometry, so MuJoCo and Isaac agree by construction.
 
 **Data:** `results/report_data/audit_summary.json`, `audit_per_scene.csv` (222 rows),
-`audit_by_room_type.csv` (52 room types); mesh interpenetration in `results/interpenetration.json`
+`audit_by_room_type.csv` (52 room types); mesh interpenetration in `results/report_data/interpenetration.json`
 and the labelled renders in `results/isaac/interp_*`. Reproduce: `scripts/collect_report_data.py`.
 
 ### A.1 Does SAGE handle some room contexts better? (room-context breakdown)
@@ -72,7 +72,7 @@ SAGE's exact per-object parameters, from its loader `data/sage/kits/isaacsim_uti
 | Static / Dynamic friction | 1e20 | no (we use realistic ~1.0) |
 | ContactOffset | 0.005 | n/a |
 
-- Isaac ablation (`results/isaac/ablation.json`): commanding 8 rad/s (458 °/s) produces only
+- Isaac ablation (`results/report_data/ablation.json`): commanding 8 rad/s (458 °/s) produces only
   **0.18° in 0.5 s** under shipped physics; lifting *only* the angular cap → **117°** (vs 120° fully
   grounded). Removing the linear cap or damping alone leaves it frozen (0.18°) — so the angular cap
   is the sole culprit. A 90° turn under shipped physics takes ~3 minutes.
@@ -82,7 +82,7 @@ SAGE's exact per-object parameters, from its loader `data/sage/kits/isaacsim_uti
   forbids sliding (1e20 friction ≈ no slide). So our SAGE results are a **conservative lower bound**
   on how unusable SAGE physics is — real SAGE is at least this bad, probably worse.
 
-**Data:** `results/isaac/ablation.json` (shipped / −damping / −lin_cap / −ang_cap / grounded, each
+**Data:** `results/report_data/ablation.json` (shipped / −damping / −lin_cap / −ang_cap / grounded, each
 [final angular vel, degrees rotated in 0.5 s]); SAGE parameters in `data/sage/kits/isaacsim_utils.py`
 (lines 198–226); MuJoCo-vs-Isaac cap cross-validation in `rl/archive/_validate_cap.py`.
 
@@ -92,7 +92,7 @@ plausibility). Both came back **against** the proposal's own hypotheses — whic
 pivoted to the velocity caps: mass and the friction-vs-damping question turned out not to be the
 dominant problem.
 
-- **F0 — is the 10²⁰ friction even applied? Damping masks it (Isaac, `results/isaac/f0.jsonl`).**
+- **F0 — is the 10²⁰ friction even applied? Damping masks it (Isaac, `results/report_data/f0.jsonl`).**
   One object, the sliding push under 4 settings:
   shipped **11.18 cm**, bound μ=0.5 **10.66 cm**, bound μ=10²⁰ **11.44 cm**, no-damping **16.25 cm**.
   All three friction conditions land within ~0.8 cm of each other: at the 0.5 m/s velocity cap +
@@ -108,7 +108,7 @@ dominant problem.
   0.605). **Takeaway: mass estimation is not SAGE's manipulation problem** — the non-physical
   *velocity caps + friction/damping pinning* are. This null result redirects the critique to §A/§B/§I.
 
-**Data:** `results/isaac/f0.jsonl` (F0, 4 conditions), `results/report_data/plausibility_summary.json`
+**Data:** `results/report_data/f0.jsonl` (F0, 4 conditions), `results/report_data/plausibility_summary.json`
 (per-object + summary), ABO ranges in `data/abo_densities.json`, per-object masses/ranges in
 `configs/objects.json`. Modules: `sage_phy/plausibility.py`, `sage_phy/abo.py`.
 
@@ -410,11 +410,11 @@ physics is unsuitable for anything involving object dynamics or manipulation.
 | `plausibility_summary.json` | 20 | §B.1 mass plausibility (5 % out of range; ALDE/APE) · via `sage_phy/plausibility.py` |
 
 **Other locations:**
-- `results/isaac/ablation.json` — §B angular-cap ablation (0.18° → 117°).
-- `results/isaac/f0.jsonl` — §B.1 F0 friction test (4 conditions, slide distance).
+- `results/report_data/ablation.json` — §B angular-cap ablation (0.18° → 117°).
+- `results/report_data/f0.jsonl` — §B.1 F0 friction test (4 conditions, slide distance).
 - `configs/objects.json` + `data/abo_densities.json` — §B.1 per-object masses/ranges + ABO density percentiles.
 - `data/sage/kits/isaacsim_utils.py` (L198–226) — §B SAGE's exact physics parameters (source of truth).
-- `results/interpenetration.json` + `results/isaac/interp_*` renders — §A mesh interpenetration (max 2.9 cm; worst rendered 10 cm).
+- `results/report_data/interpenetration.json` + `results/isaac/interp_*` renders — §A mesh interpenetration (max 2.9 cm; worst rendered 10 cm).
 - `rl/archive/_validate_cap.py` — §B MuJoCo-vs-Isaac cap cross-validation.
 - `results/slotscene_rebuild/seed9000_strip.png` (grounded ✓) & `seed9000_sage_strip.png` (SAGE ✗) — §C in-scene renders.
 
@@ -463,7 +463,7 @@ Implemented in `sage_phy/critic.py`, run over all 222 local SAGE layouts.
   scenes with zero usable targets. Room context: bedrooms 3.7 % vs kitchens 1.3 % usable (weighted).
 
 ## M.3 Angular-velocity-cap mechanism (§B) — Isaac (faithful) + MuJoCo (reproduction)
-- **Isaac ablation (`results/isaac/ablation.json`).** A single rigid body is given a velocity-drive
+- **Isaac ablation (`results/report_data/ablation.json`).** A single rigid body is given a velocity-drive
   command of 8 rad/s (458 deg/s) and stepped 0.5 s under five configs: shipped; −damping; −lin_cap;
   −ang_cap; fully grounded. Recorded = [final angular velocity, degrees actually rotated in 0.5 s].
   Result: shipped rotates **0.18°**; removing the angular cap alone → **117°** (grounded 120°);
@@ -478,7 +478,7 @@ Implemented in `sage_phy/critic.py`, run over all 222 local SAGE layouts.
   faithful (see §E) — excluded from all cited magnitudes.
 
 ## M.4 Mass & friction audit (§B.1) — Isaac (F0) + CPU (plausibility)
-- **F0 (`results/isaac/f0.jsonl`).** One real SAGE cup performs a scripted sliding push (kinematic
+- **F0 (`results/report_data/f0.jsonl`).** One real SAGE cup performs a scripted sliding push (kinematic
   pusher, stroke s=0.1 m, release speed v=0.5 m/s) under 4 physics settings: (a) shipped, (b) bound
   material μ=0.5, (c) bound material μ=1e20, (d) shipped friction with damping+cap removed. Final
   slide: a 11.18, b 10.66, c 11.44, d 16.25 cm → a/b/c indistinguishable ⇒ damping dominates,

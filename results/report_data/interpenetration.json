@@ -1,0 +1,2228 @@
+{
+ "20251213_033758_layout_cf6c1dfd": {
+  "n_objects": 39,
+  "n_pairs_checked": 741,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_051404_layout_234eec7a": {
+  "n_objects": 108,
+  "n_pairs_checked": 5778,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_084115_layout_e5955e50": {
+  "n_objects": 97,
+  "n_pairs_checked": 4656,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_13e8f79b_countertop_b853a011",
+    "type1": "countertop",
+    "id2": "room_13e8f79b_sink_fcd8458b",
+    "type2": "sink",
+    "depth_cm": 0.08
+   },
+   {
+    "id1": "room_13e8f79b_countertop_b853a011",
+    "type1": "countertop",
+    "id2": "room_13e8f79b_coffeemaker_fb759fd4",
+    "type2": "coffeemaker",
+    "depth_cm": 0.19
+   },
+   {
+    "id1": "room_13e8f79b_countertop_b853a011",
+    "type1": "countertop",
+    "id2": "room_13e8f79b_utensil_2_26b5d5f1",
+    "type2": "utensil_2",
+    "depth_cm": 0.13
+   },
+   {
+    "id1": "room_13e8f79b_countertop_b853a011",
+    "type1": "countertop",
+    "id2": "room_13e8f79b_ornament_5_fb6d2cc0",
+    "type2": "ornament_5",
+    "depth_cm": 0.16
+   }
+  ]
+ },
+ "20251213_084433_layout_5d2f2458": {
+  "n_objects": 67,
+  "n_pairs_checked": 2211,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_100651_layout_78734c2a": {
+  "n_objects": 120,
+  "n_pairs_checked": 7140,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_2a517012_island_43d945c0",
+    "type1": "island",
+    "id2": "room_2a517012_cookingpot_1_6efdae4b",
+    "type2": "cookingpot_1",
+    "depth_cm": 0.2
+   },
+   {
+    "id1": "room_2a517012_island_43d945c0",
+    "type1": "island",
+    "id2": "room_2a517012_cookingpot_2_5942476d",
+    "type2": "cookingpot_2",
+    "depth_cm": 0.17
+   },
+   {
+    "id1": "room_2a517012_island_43d945c0",
+    "type1": "island",
+    "id2": "room_2a517012_cuttingboard_1_f63d3d49",
+    "type2": "cuttingboard_1",
+    "depth_cm": 0.04
+   },
+   {
+    "id1": "room_2a517012_island_43d945c0",
+    "type1": "island",
+    "id2": "room_2a517012_oilbottle_1_8fae9b22",
+    "type2": "oilbottle_1",
+    "depth_cm": 0.49
+   },
+   {
+    "id1": "room_2a517012_island_43d945c0",
+    "type1": "island",
+    "id2": "room_2a517012_oilbottle_2_7bf66483",
+    "type2": "oilbottle_2",
+    "depth_cm": 0.14
+   },
+   {
+    "id1": "room_2a517012_countertop_78242902",
+    "type1": "countertop",
+    "id2": "room_2a517012_glassbottle_bc46d1a3",
+    "type2": "glassbottle",
+    "depth_cm": 0.05
+   },
+   {
+    "id1": "room_2a517012_countertop_78242902",
+    "type1": "countertop",
+    "id2": "room_2a517012_cookbook_countertop_2_6faff720",
+    "type2": "cookbook_countertop_2",
+    "depth_cm": 0.04
+   },
+   {
+    "id1": "room_2a517012_countertop_b2452fdd",
+    "type1": "countertop",
+    "id2": "room_2a517012_plateoncounterb2452fdd_2e39e10c",
+    "type2": "plateoncounterb2452fdd",
+    "depth_cm": 0.04
+   },
+   {
+    "id1": "room_2a517012_countertop_b2452fdd",
+    "type1": "countertop",
+    "id2": "room_2a517012_cookbook_countertopb_2_f72285a0",
+    "type2": "cookbook_countertopb_2",
+    "depth_cm": 0.02
+   },
+   {
+    "id1": "room_2a517012_cookingpot_1_6efdae4b",
+    "type1": "cookingpot_1",
+    "id2": "room_2a517012_cuttingboard_2_4c1fe937",
+    "type2": "cuttingboard_2",
+    "depth_cm": 0.21
+   }
+  ]
+ },
+ "20251213_123142_layout_834f3e20": {
+  "n_objects": 72,
+  "n_pairs_checked": 2556,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_150708_layout_188d1c83": {
+  "n_objects": 58,
+  "n_pairs_checked": 1653,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_151949_layout_afd3c670": {
+  "n_objects": 35,
+  "n_pairs_checked": 595,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_5606e60e_sideboard_6fe3b713",
+    "type1": "sideboard",
+    "id2": "room_5606e60e_wine_62f53f43",
+    "type2": "wine",
+    "depth_cm": 0.1
+   },
+   {
+    "id1": "room_5606e60e_sideboard_6fe3b713",
+    "type1": "sideboard",
+    "id2": "room_5606e60e_wine_acfdfd52",
+    "type2": "wine",
+    "depth_cm": 0.06
+   },
+   {
+    "id1": "room_5606e60e_sideboard_6fe3b713",
+    "type1": "sideboard",
+    "id2": "room_5606e60e_winebottle_07502229",
+    "type2": "winebottle",
+    "depth_cm": 0.07
+   },
+   {
+    "id1": "room_5606e60e_sideboard_6fe3b713",
+    "type1": "sideboard",
+    "id2": "room_5606e60e_winebottle_bdfd1aff",
+    "type2": "winebottle",
+    "depth_cm": 0.02
+   },
+   {
+    "id1": "room_5606e60e_sideboard_6fe3b713",
+    "type1": "sideboard",
+    "id2": "room_5606e60e_winebottle_079d1ee3",
+    "type2": "winebottle",
+    "depth_cm": 0.09
+   },
+   {
+    "id1": "room_5606e60e_sideboard_6fe3b713",
+    "type1": "sideboard",
+    "id2": "room_5606e60e_winebottle_fa3b3019",
+    "type2": "winebottle",
+    "depth_cm": 0.08
+   }
+  ]
+ },
+ "20251213_152017_layout_4cf11479": {
+  "n_objects": 75,
+  "n_pairs_checked": 2775,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_160622_layout_e85bdde4": {
+  "n_objects": 140,
+  "n_pairs_checked": 9730,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_27fe52ea_book2_1cfef00f",
+    "type1": "book2",
+    "id2": "room_27fe52ea_book_shelf668_76672f2b",
+    "type2": "book_shelf668",
+    "depth_cm": 0.1
+   }
+  ]
+ },
+ "20251213_162200_layout_bbc2893b": {
+  "n_objects": 83,
+  "n_pairs_checked": 3403,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_3d0174c2_bottle_a2ffc538",
+    "type1": "bottle",
+    "id2": "room_3d0174c2_cuttingboard_98b3c6ca",
+    "type2": "cuttingboard",
+    "depth_cm": 0.33
+   }
+  ]
+ },
+ "20251213_163401_layout_5817b661": {
+  "n_objects": 134,
+  "n_pairs_checked": 8911,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_164001_layout_c5b9f636": {
+  "n_objects": 54,
+  "n_pairs_checked": 1431,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_165246_layout_eb2a26c8": {
+  "n_objects": 87,
+  "n_pairs_checked": 3741,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_167430e4_cutlery_6588d0ba",
+    "type1": "cutlery",
+    "id2": "room_167430e4_cutlery_2c1e68bf",
+    "type2": "cutlery",
+    "depth_cm": 0.08
+   }
+  ]
+ },
+ "20251213_170309_layout_97183b84": {
+  "n_objects": 85,
+  "n_pairs_checked": 3570,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_171745_layout_cb69a8c0": {
+  "n_objects": 87,
+  "n_pairs_checked": 3741,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_eb9907f2_glassbottle_2_1f2673ff",
+    "type1": "glassbottle_2",
+    "id2": "room_eb9907f2_cabinet_60b5febc",
+    "type2": "cabinet",
+    "depth_cm": 0.45
+   }
+  ]
+ },
+ "20251213_174101_layout_d106e755": {
+  "n_objects": 102,
+  "n_pairs_checked": 5151,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_184117_layout_ee239335": {
+  "n_objects": 105,
+  "n_pairs_checked": 5460,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_185221_layout_90515642": {
+  "n_objects": 80,
+  "n_pairs_checked": 3160,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_190112_layout_c8145155": {
+  "n_objects": 84,
+  "n_pairs_checked": 3486,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_b1122720_bookshelf_633252dd",
+    "type1": "bookshelf",
+    "id2": "room_b1122720_book_1_e6431340",
+    "type2": "book_1",
+    "depth_cm": 0.17
+   },
+   {
+    "id1": "room_b1122720_bookshelf_633252dd",
+    "type1": "bookshelf",
+    "id2": "room_b1122720_book_7_3deed88a",
+    "type2": "book_7",
+    "depth_cm": 0.38
+   },
+   {
+    "id1": "room_b1122720_plate2_54ce0ba4",
+    "type1": "plate2",
+    "id2": "room_b1122720_plate2_cd166711",
+    "type2": "plate2",
+    "depth_cm": 0.01
+   }
+  ]
+ },
+ "20251213_191541_layout_599083d0": {
+  "n_objects": 60,
+  "n_pairs_checked": 1770,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_191720_layout_70e024a3": {
+  "n_objects": 111,
+  "n_pairs_checked": 6105,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_989b816a_sideboard_9d27d3f5",
+    "type1": "sideboard",
+    "id2": "room_989b816a_candles_433a53a3",
+    "type2": "candles",
+    "depth_cm": 0.23
+   },
+   {
+    "id1": "room_989b816a_sideboard_9d27d3f5",
+    "type1": "sideboard",
+    "id2": "room_989b816a_vase_19a16a77",
+    "type2": "vase",
+    "depth_cm": 0.06
+   },
+   {
+    "id1": "room_989b816a_sideboard_9d27d3f5",
+    "type1": "sideboard",
+    "id2": "room_989b816a_book_19d7c6d6",
+    "type2": "book",
+    "depth_cm": 0.05
+   },
+   {
+    "id1": "room_989b816a_sideboard_9d27d3f5",
+    "type1": "sideboard",
+    "id2": "room_989b816a_book_d5b3121a",
+    "type2": "book",
+    "depth_cm": 0.3
+   },
+   {
+    "id1": "room_989b816a_sideboard_9d27d3f5",
+    "type1": "sideboard",
+    "id2": "room_989b816a_sb9candle_fd56b195",
+    "type2": "sb9candle",
+    "depth_cm": 0.19
+   },
+   {
+    "id1": "room_989b816a_sideboard_2c90ff0b",
+    "type1": "sideboard",
+    "id2": "room_989b816a_vase_9a952731",
+    "type2": "vase",
+    "depth_cm": 0.13
+   },
+   {
+    "id1": "room_989b816a_sideboard_2c90ff0b",
+    "type1": "sideboard",
+    "id2": "room_989b816a_book_c1be7bd0",
+    "type2": "book",
+    "depth_cm": 0.14
+   },
+   {
+    "id1": "room_989b816a_sideboard_2c90ff0b",
+    "type1": "sideboard",
+    "id2": "room_989b816a_candlesideboard2_f4bfe42e",
+    "type2": "candlesideboard2",
+    "depth_cm": 0.17
+   },
+   {
+    "id1": "room_989b816a_sideboard_2c90ff0b",
+    "type1": "sideboard",
+    "id2": "room_989b816a_candlesideboard2_a4de3dbd",
+    "type2": "candlesideboard2",
+    "depth_cm": 0.23
+   },
+   {
+    "id1": "room_989b816a_sideboard_2c90ff0b",
+    "type1": "sideboard",
+    "id2": "room_989b816a_candle_sideboard2_637d2116",
+    "type2": "candle_sideboard2",
+    "depth_cm": 0.01
+   }
+  ]
+ },
+ "20251213_194407_layout_ec862ce1": {
+  "n_objects": 102,
+  "n_pairs_checked": 5151,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_194813_layout_f581ebc3": {
+  "n_objects": 46,
+  "n_pairs_checked": 1035,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_194936_layout_63541afc": {
+  "n_objects": 92,
+  "n_pairs_checked": 4186,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_200206_layout_5629dc08": {
+  "n_objects": 44,
+  "n_pairs_checked": 946,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_0f691af1_sideboard_5ea31165",
+    "type1": "sideboard",
+    "id2": "room_0f691af1_vase1_5e4829a7",
+    "type2": "vase1",
+    "depth_cm": 0.19
+   },
+   {
+    "id1": "room_0f691af1_sideboard_5ea31165",
+    "type1": "sideboard",
+    "id2": "room_0f691af1_book1_18062078",
+    "type2": "book1",
+    "depth_cm": 1.02
+   },
+   {
+    "id1": "room_0f691af1_sideboard_5ea31165",
+    "type1": "sideboard",
+    "id2": "room_0f691af1_book1_9e9ed653",
+    "type2": "book1",
+    "depth_cm": 0.48
+   },
+   {
+    "id1": "room_0f691af1_sideboard_5ea31165",
+    "type1": "sideboard",
+    "id2": "room_0f691af1_candle1_847abf27",
+    "type2": "candle1",
+    "depth_cm": 0.66
+   },
+   {
+    "id1": "room_0f691af1_sideboard_5ea31165",
+    "type1": "sideboard",
+    "id2": "room_0f691af1_book_1192fa48",
+    "type2": "book",
+    "depth_cm": 0.06
+   }
+  ]
+ },
+ "20251213_200435_layout_b8254f13": {
+  "n_objects": 104,
+  "n_pairs_checked": 5356,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_202023_layout_0c3e502d": {
+  "n_objects": 37,
+  "n_pairs_checked": 666,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_203222_layout_0f348258": {
+  "n_objects": 28,
+  "n_pairs_checked": 378,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_203451_layout_b431ac98": {
+  "n_objects": 91,
+  "n_pairs_checked": 4095,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_52c38570_espresso_f37ac21a",
+    "type1": "espresso",
+    "id2": "room_52c38570_coffeecup_a7f04b6e",
+    "type2": "coffeecup",
+    "depth_cm": 0.06
+   },
+   {
+    "id1": "room_52c38570_cabinet_c0eda90f",
+    "type1": "cabinet",
+    "id2": "room_52c38570_spicejar_070b4342",
+    "type2": "spicejar",
+    "depth_cm": 0.07
+   },
+   {
+    "id1": "room_52c38570_cabinet_90391db7",
+    "type1": "cabinet",
+    "id2": "room_52c38570_bottleneck90391db7_bf401f2a",
+    "type2": "bottleneck90391db7",
+    "depth_cm": 0.08
+   }
+  ]
+ },
+ "20251213_204605_layout_6893f470": {
+  "n_objects": 140,
+  "n_pairs_checked": 9730,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_205224_layout_fc816c91": {
+  "n_objects": 75,
+  "n_pairs_checked": 2775,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_213149_layout_bdebb73e": {
+  "n_objects": 62,
+  "n_pairs_checked": 1891,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_abbe9e14_cabinet_2bc06d72",
+    "type1": "cabinet",
+    "id2": "room_abbe9e14_accent_4_d767a104",
+    "type2": "accent_4",
+    "depth_cm": 0.29
+   },
+   {
+    "id1": "room_abbe9e14_island_db3e48b9",
+    "type1": "island",
+    "id2": "room_abbe9e14_cookbook_5ce032e6",
+    "type2": "cookbook",
+    "depth_cm": 0.03
+   }
+  ]
+ },
+ "20251213_222633_layout_38c9d71a": {
+  "n_objects": 115,
+  "n_pairs_checked": 6555,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_224146_layout_ede0171d": {
+  "n_objects": 56,
+  "n_pairs_checked": 1540,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_225208_layout_a38a751b": {
+  "n_objects": 104,
+  "n_pairs_checked": 5356,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_230555_layout_4a98d1d0": {
+  "n_objects": 60,
+  "n_pairs_checked": 1770,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_230912_layout_118646b9": {
+  "n_objects": 131,
+  "n_pairs_checked": 8515,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_452c425f_bench_883fed27",
+    "type1": "bench",
+    "id2": "room_452c425f_pillow_3b8972be",
+    "type2": "pillow",
+    "depth_cm": 2.1
+   },
+   {
+    "id1": "room_452c425f_bench_15f3e357",
+    "type1": "bench",
+    "id2": "room_452c425f_pillowbench2_563f88ac",
+    "type2": "pillowbench2",
+    "depth_cm": 0.23
+   },
+   {
+    "id1": "room_452c425f_cabinet_34c8b722",
+    "type1": "cabinet",
+    "id2": "room_452c425f_wineglass_cabinet_fed33fbb",
+    "type2": "wineglass_cabinet",
+    "depth_cm": 0.07
+   }
+  ]
+ },
+ "20251213_234104_layout_07d1c6e2": {
+  "n_objects": 86,
+  "n_pairs_checked": 3655,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_356d4dbb_jar_cc23eeeb",
+    "type1": "jar",
+    "id2": "room_356d4dbb_jar_1cf4f65c",
+    "type2": "jar",
+    "depth_cm": 0.04
+   }
+  ]
+ },
+ "20251213_234230_layout_737a5a0c": {
+  "n_objects": 65,
+  "n_pairs_checked": 2080,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_234233_layout_c4052675": {
+  "n_objects": 80,
+  "n_pairs_checked": 3160,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251214_002134_layout_e1d927fa": {
+  "n_objects": 116,
+  "n_pairs_checked": 6670,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251214_004911_layout_cec9091f": {
+  "n_objects": 131,
+  "n_pairs_checked": 8515,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_e6477eaa_book7aefadfd_3_92b0d9c7",
+    "type1": "book7aefadfd_3",
+    "id2": "room_e6477eaa_book7aefadfd_2_614d9bc5",
+    "type2": "book7aefadfd_2",
+    "depth_cm": 0.09
+   }
+  ]
+ },
+ "20251214_012458_layout_37228db6": {
+  "n_objects": 87,
+  "n_pairs_checked": 3741,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_d2a40747_table_9470379e",
+    "type1": "table",
+    "id2": "room_d2a40747_plate_41b13aff",
+    "type2": "plate",
+    "depth_cm": 0.09
+   },
+   {
+    "id1": "room_d2a40747_table_9470379e",
+    "type1": "table",
+    "id2": "room_d2a40747_saltshaker_e5e0a235",
+    "type2": "saltshaker",
+    "depth_cm": 0.06
+   },
+   {
+    "id1": "room_d2a40747_cutlery_31ccadc3",
+    "type1": "cutlery",
+    "id2": "room_d2a40747_cutlery_f722f2cb",
+    "type2": "cutlery",
+    "depth_cm": 0.54
+   }
+  ]
+ },
+ "20251214_012655_layout_8d0e40d6": {
+  "n_objects": 127,
+  "n_pairs_checked": 8001,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251214_014226_layout_ec9c80b6": {
+  "n_objects": 131,
+  "n_pairs_checked": 8515,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_21d67aa4_table_7546286a",
+    "type1": "table",
+    "id2": "room_21d67aa4_cutlerytable_ff7166e4",
+    "type2": "cutlerytable",
+    "depth_cm": 0.18
+   }
+  ]
+ },
+ "20251214_015443_layout_2797c329": {
+  "n_objects": 106,
+  "n_pairs_checked": 5565,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_8b0ff457_cabinet_f901e3bd",
+    "type1": "cabinet",
+    "id2": "room_8b0ff457_book3_533e6750",
+    "type2": "book3",
+    "depth_cm": 0.02
+   },
+   {
+    "id1": "room_8b0ff457_book_270525f5",
+    "type1": "book",
+    "id2": "room_8b0ff457_candle3_5d1a09ea",
+    "type2": "candle3",
+    "depth_cm": 0.01
+   }
+  ]
+ },
+ "20251214_020658_layout_ca777cb7": {
+  "n_objects": 81,
+  "n_pairs_checked": 3240,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_cd398b02_bowl_e2702263",
+    "type1": "bowl",
+    "id2": "room_cd398b02_cup_26aef27b",
+    "type2": "cup",
+    "depth_cm": 0.04
+   }
+  ]
+ },
+ "20251214_024318_layout_b66f847a": {
+  "n_objects": 82,
+  "n_pairs_checked": 3321,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251214_024629_layout_25c862e4": {
+  "n_objects": 105,
+  "n_pairs_checked": 5460,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251214_043256_layout_80a7c1cd": {
+  "n_objects": 127,
+  "n_pairs_checked": 8001,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251214_044343_layout_d726f344": {
+  "n_objects": 107,
+  "n_pairs_checked": 5671,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251214_053356_layout_8f781783": {
+  "n_objects": 93,
+  "n_pairs_checked": 4278,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251214_061812_layout_ab983510": {
+  "n_objects": 96,
+  "n_pairs_checked": 4560,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_d41195fe_sideboard_13aea982",
+    "type1": "sideboard",
+    "id2": "room_d41195fe_bookside_1_dab27d6c",
+    "type2": "bookside_1",
+    "depth_cm": 0.07
+   }
+  ]
+ },
+ "20251214_062328_layout_01df1f1a": {
+  "n_objects": 84,
+  "n_pairs_checked": 3486,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_5396fd75_candle_3_c62948d1",
+    "type1": "candle_3",
+    "id2": "room_5396fd75_book_1_5d8c0b2d",
+    "type2": "book_1",
+    "depth_cm": 0.25
+   }
+  ]
+ },
+ "20251213_020526_layout_84b703fb": {
+  "n_objects": 59,
+  "n_pairs_checked": 1711,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_035441_layout_7ff33042": {
+  "n_objects": 101,
+  "n_pairs_checked": 5050,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_68c13d40_display_181d0645",
+    "type1": "display",
+    "id2": "room_68c13d40_shoe2_42001962",
+    "type2": "shoe2",
+    "depth_cm": 0.19
+   }
+  ]
+ },
+ "20251213_040122_layout_ce0c7f91": {
+  "n_objects": 75,
+  "n_pairs_checked": 2775,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_042117_layout_5d77e0d9": {
+  "n_objects": 58,
+  "n_pairs_checked": 1653,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_044801_layout_575a4fb6": {
+  "n_objects": 109,
+  "n_pairs_checked": 5886,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_c5bccaa4_screwdriver_88c875ac",
+    "type1": "screwdriver",
+    "id2": "room_c5bccaa4_screwdriver_88c875ac",
+    "type2": "screwdriver",
+    "depth_cm": 0.88
+   },
+   {
+    "id1": "room_c5bccaa4_hammer3_7593894c",
+    "type1": "hammer3",
+    "id2": "room_c5bccaa4_hammer3_7593894c",
+    "type2": "hammer3",
+    "depth_cm": 1.07
+   }
+  ]
+ },
+ "20251213_044921_layout_4c917bc4": {
+  "n_objects": 86,
+  "n_pairs_checked": 3655,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_d7380af4_tudorbook_c56c2fd1",
+    "type1": "tudorbook",
+    "id2": "room_d7380af4_paperclip_cd5db114",
+    "type2": "paperclip",
+    "depth_cm": 0.25
+   }
+  ]
+ },
+ "20251213_051113_layout_05646dc7": {
+  "n_objects": 125,
+  "n_pairs_checked": 7750,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_c0072ffe_cabinet_3649106c",
+    "type1": "cabinet",
+    "id2": "room_c0072ffe_bookcabinet_4e802505",
+    "type2": "bookcabinet",
+    "depth_cm": 0.03
+   }
+  ]
+ },
+ "20251213_055339_layout_b4e27201": {
+  "n_objects": 26,
+  "n_pairs_checked": 325,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_055817_layout_ed24dd11": {
+  "n_objects": 69,
+  "n_pairs_checked": 2346,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_113832d8_wardrobe_8f003eb9",
+    "type1": "wardrobe",
+    "id2": "room_113832d8_hanger_f16be767",
+    "type2": "hanger",
+    "depth_cm": 0.27
+   },
+   {
+    "id1": "room_113832d8_dresser_7ec89a6c",
+    "type1": "dresser",
+    "id2": "room_113832d8_cosmeticbottle_2_07e48c48",
+    "type2": "cosmeticbottle_2",
+    "depth_cm": 0.11
+   },
+   {
+    "id1": "room_113832d8_dresser_7ec89a6c",
+    "type1": "dresser",
+    "id2": "room_113832d8_cosmeticbottle_3_200613a6",
+    "type2": "cosmeticbottle_3",
+    "depth_cm": 0.16
+   },
+   {
+    "id1": "room_113832d8_dresser_7ec89a6c",
+    "type1": "dresser",
+    "id2": "room_113832d8_bookdresser_46718b7e",
+    "type2": "bookdresser",
+    "depth_cm": 0.48
+   },
+   {
+    "id1": "room_113832d8_lampdesk_88d2b3ed",
+    "type1": "lampdesk",
+    "id2": "room_113832d8_notebook_ab05864c",
+    "type2": "notebook",
+    "depth_cm": 0.28
+   },
+   {
+    "id1": "room_113832d8_bookdesk_ef2e64d4",
+    "type1": "bookdesk",
+    "id2": "room_113832d8_pendesk_40837df0",
+    "type2": "pendesk",
+    "depth_cm": 0.04
+   }
+  ]
+ },
+ "20251213_060314_layout_0b66fd6d": {
+  "n_objects": 90,
+  "n_pairs_checked": 4005,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_317c78d5_bookleathershelf283_2_899c62da",
+    "type1": "bookleathershelf283_2",
+    "id2": "room_317c78d5_shelf_283ba529",
+    "type2": "shelf",
+    "depth_cm": 0.04
+   }
+  ]
+ },
+ "20251213_060624_layout_c99b7e46": {
+  "n_objects": 112,
+  "n_pairs_checked": 6216,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_f59632b2_mixingconsole_748a9d77",
+    "type1": "mixingconsole",
+    "id2": "room_f59632b2_notebook_5e51fea4",
+    "type2": "notebook",
+    "depth_cm": 0.03
+   },
+   {
+    "id1": "room_f59632b2_mixingconsole_748a9d77",
+    "type1": "mixingconsole",
+    "id2": "room_f59632b2_notebook_b45bdd49",
+    "type2": "notebook",
+    "depth_cm": 0.01
+   },
+   {
+    "id1": "room_f59632b2_mixingconsole_748a9d77",
+    "type1": "mixingconsole",
+    "id2": "room_f59632b2_notebook_dfbcfe83",
+    "type2": "notebook",
+    "depth_cm": 0.0
+   },
+   {
+    "id1": "room_f59632b2_cabinet_e9a0950b",
+    "type1": "cabinet",
+    "id2": "room_f59632b2_book2_1_56b7b7e4",
+    "type2": "book2_1",
+    "depth_cm": 0.0
+   }
+  ]
+ },
+ "20251213_061146_layout_f705f5b9": {
+  "n_objects": 81,
+  "n_pairs_checked": 3240,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_2caa0760_magazine_1_6694e98a",
+    "type1": "magazine_1",
+    "id2": "room_2caa0760_magazine_1_6694e98a",
+    "type2": "magazine_1",
+    "depth_cm": 0.85
+   },
+   {
+    "id1": "room_2caa0760_book_ea222cbe",
+    "type1": "book",
+    "id2": "room_2caa0760_book_ea222cbe",
+    "type2": "book",
+    "depth_cm": 0.57
+   },
+   {
+    "id1": "room_2caa0760_bookcasebook_2_87ba3796",
+    "type1": "bookcasebook_2",
+    "id2": "room_2caa0760_book_5252c748",
+    "type2": "book",
+    "depth_cm": 0.02
+   }
+  ]
+ },
+ "20251213_061428_layout_60b4dbe9": {
+  "n_objects": 64,
+  "n_pairs_checked": 2016,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_162a689e_cabinet_d09c5dba",
+    "type1": "cabinet",
+    "id2": "room_162a689e_book_cabinet_d09c5dba_91776515",
+    "type2": "book_cabinet_d09c5dba",
+    "depth_cm": 0.79
+   }
+  ]
+ },
+ "20251213_062834_layout_e4c6d328": {
+  "n_objects": 32,
+  "n_pairs_checked": 496,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_065329_layout_6ac4858f": {
+  "n_objects": 93,
+  "n_pairs_checked": 4278,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_065423_layout_be99fefd": {
+  "n_objects": 118,
+  "n_pairs_checked": 6903,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_070212_layout_deedb66c": {
+  "n_objects": 16,
+  "n_pairs_checked": 120,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_070419_layout_889a0ed0": {
+  "n_objects": 85,
+  "n_pairs_checked": 3570,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_d624a917_chair_baa52a72",
+    "type1": "chair",
+    "id2": "room_d624a917_dentallight_499f74b6",
+    "type2": "dentallight",
+    "depth_cm": 0.25
+   },
+   {
+    "id1": "room_d624a917_desk_3a490594",
+    "type1": "desk",
+    "id2": "room_d624a917_medicalsupply1_1_78cd5fbe",
+    "type2": "medicalsupply1_1",
+    "depth_cm": 0.62
+   },
+   {
+    "id1": "room_d624a917_desk_3a490594",
+    "type1": "desk",
+    "id2": "room_d624a917_medicalsupply1_2_6444f591",
+    "type2": "medicalsupply1_2",
+    "depth_cm": 0.57
+   },
+   {
+    "id1": "room_d624a917_desk_3a490594",
+    "type1": "desk",
+    "id2": "room_d624a917_tablet_b583ebbf",
+    "type2": "tablet",
+    "depth_cm": 0.14
+   },
+   {
+    "id1": "room_d624a917_desk_3a490594",
+    "type1": "desk",
+    "id2": "room_d624a917_pen_17a78f01",
+    "type2": "pen",
+    "depth_cm": 0.09
+   },
+   {
+    "id1": "room_d624a917_desk_3a490594",
+    "type1": "desk",
+    "id2": "room_d624a917_medicalsupply1_7d21884f",
+    "type2": "medicalsupply1",
+    "depth_cm": 2.09
+   },
+   {
+    "id1": "room_d624a917_desk_3a490594",
+    "type1": "desk",
+    "id2": "room_d624a917_medicalsupply1_a8525d92",
+    "type2": "medicalsupply1",
+    "depth_cm": 0.06
+   },
+   {
+    "id1": "room_d624a917_cabinet_3bb74cb9",
+    "type1": "cabinet",
+    "id2": "room_d624a917_dentalsuppliesa_2_e7b7ba0c",
+    "type2": "dentalsuppliesa_2",
+    "depth_cm": 0.21
+   },
+   {
+    "id1": "room_d624a917_cabinet_3bb74cb9",
+    "type1": "cabinet",
+    "id2": "room_d624a917_dentalsuppliesa_4_b54b80cf",
+    "type2": "dentalsuppliesa_4",
+    "depth_cm": 0.06
+   },
+   {
+    "id1": "room_d624a917_cabinet_3bb74cb9",
+    "type1": "cabinet",
+    "id2": "room_d624a917_dentalsuppliesa_5_c78cea2e",
+    "type2": "dentalsuppliesa_5",
+    "depth_cm": 0.15
+   },
+   {
+    "id1": "room_d624a917_cabinet_3bb74cb9",
+    "type1": "cabinet",
+    "id2": "room_d624a917_medicalsupply_2_bc04156f",
+    "type2": "medicalsupply_2",
+    "depth_cm": 0.13
+   },
+   {
+    "id1": "room_d624a917_cabinet_3bb74cb9",
+    "type1": "cabinet",
+    "id2": "room_d624a917_medicalsupply_5_384bb9ea",
+    "type2": "medicalsupply_5",
+    "depth_cm": 0.09
+   },
+   {
+    "id1": "room_d624a917_cabinet_3bb74cb9",
+    "type1": "cabinet",
+    "id2": "room_d624a917_medicalsupply_2_6f5a894e",
+    "type2": "medicalsupply_2",
+    "depth_cm": 0.03
+   },
+   {
+    "id1": "room_d624a917_cabinet_3bb74cb9",
+    "type1": "cabinet",
+    "id2": "room_d624a917_medicalsupply_1_3707d0a0",
+    "type2": "medicalsupply_1",
+    "depth_cm": 0.15
+   },
+   {
+    "id1": "room_d624a917_cabinet_3bb74cb9",
+    "type1": "cabinet",
+    "id2": "room_d624a917_glove_eae9968b",
+    "type2": "glove",
+    "depth_cm": 0.13
+   },
+   {
+    "id1": "room_d624a917_cabinet_3bb74cb9",
+    "type1": "cabinet",
+    "id2": "room_d624a917_glove_87bc6d75",
+    "type2": "glove",
+    "depth_cm": 0.05
+   },
+   {
+    "id1": "room_d624a917_cabinet_3bb74cb9",
+    "type1": "cabinet",
+    "id2": "room_d624a917_glovea1_518262f9",
+    "type2": "glovea1",
+    "depth_cm": 0.13
+   },
+   {
+    "id1": "room_d624a917_cabinet_c01f3f43",
+    "type1": "cabinet",
+    "id2": "room_d624a917_dentalsuppliesb_2_ce16a836",
+    "type2": "dentalsuppliesb_2",
+    "depth_cm": 0.1
+   },
+   {
+    "id1": "room_d624a917_cabinet_c01f3f43",
+    "type1": "cabinet",
+    "id2": "room_d624a917_dentalsuppliesb_3_828d1ea4",
+    "type2": "dentalsuppliesb_3",
+    "depth_cm": 0.22
+   },
+   {
+    "id1": "room_d624a917_cabinet_c01f3f43",
+    "type1": "cabinet",
+    "id2": "room_d624a917_medicalsupply2_5_f597ea0b",
+    "type2": "medicalsupply2_5",
+    "depth_cm": 0.23
+   },
+   {
+    "id1": "room_d624a917_cabinet_c01f3f43",
+    "type1": "cabinet",
+    "id2": "room_d624a917_medicalsupply3_2_86ddcb32",
+    "type2": "medicalsupply3_2",
+    "depth_cm": 0.0
+   },
+   {
+    "id1": "room_d624a917_cabinet_c01f3f43",
+    "type1": "cabinet",
+    "id2": "room_d624a917_medicalsupply3_4_a43b6d62",
+    "type2": "medicalsupply3_4",
+    "depth_cm": 0.74
+   },
+   {
+    "id1": "room_d624a917_cabinet_c01f3f43",
+    "type1": "cabinet",
+    "id2": "room_d624a917_syringe_dd288384",
+    "type2": "syringe",
+    "depth_cm": 0.16
+   },
+   {
+    "id1": "room_d624a917_cabinet_c01f3f43",
+    "type1": "cabinet",
+    "id2": "room_d624a917_floss_15dfa800",
+    "type2": "floss",
+    "depth_cm": 0.07
+   }
+  ]
+ },
+ "20251213_071547_layout_90a11d2d": {
+  "n_objects": 85,
+  "n_pairs_checked": 3570,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_337abe31_dresser_5be90fb2",
+    "type1": "dresser",
+    "id2": "room_337abe31_perfume_3_673503ff",
+    "type2": "perfume_3",
+    "depth_cm": 0.0
+   },
+   {
+    "id1": "room_337abe31_armchair_66c26d1c",
+    "type1": "armchair",
+    "id2": "room_337abe31_bookac_1479ece3",
+    "type2": "bookac",
+    "depth_cm": 0.05
+   },
+   {
+    "id1": "room_337abe31_armchair_66c26d1c",
+    "type1": "armchair",
+    "id2": "room_337abe31_bookarmchair_0877f05c",
+    "type2": "bookarmchair",
+    "depth_cm": 0.12
+   },
+   {
+    "id1": "room_337abe31_armchair_66c26d1c",
+    "type1": "armchair",
+    "id2": "room_337abe31_bookarm_014205ac",
+    "type2": "bookarm",
+    "depth_cm": 0.27
+   },
+   {
+    "id1": "room_337abe31_armchair_66c26d1c",
+    "type1": "armchair",
+    "id2": "room_337abe31_book_armchair_708fb005",
+    "type2": "book_armchair",
+    "depth_cm": 0.24
+   },
+   {
+    "id1": "room_337abe31_armchair_66c26d1c",
+    "type1": "armchair",
+    "id2": "room_337abe31_watch_armchair_6c75cb6c",
+    "type2": "watch_armchair",
+    "depth_cm": 0.08
+   },
+   {
+    "id1": "room_337abe31_watch_c9a13622",
+    "type1": "watch",
+    "id2": "room_337abe31_watch_c9a13622",
+    "type2": "watch",
+    "depth_cm": 0.26
+   }
+  ]
+ },
+ "20251213_072325_layout_8f6dedeb": {
+  "n_objects": 106,
+  "n_pairs_checked": 5565,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_502cd95e_sofa_e24b96bb",
+    "type1": "sofa",
+    "id2": "room_502cd95e_throwpillow_b1861e99",
+    "type2": "throwpillow",
+    "depth_cm": 0.55
+   },
+   {
+    "id1": "room_502cd95e_sofa_e24b96bb",
+    "type1": "sofa",
+    "id2": "room_502cd95e_candle_a8a2e9ca",
+    "type2": "candle",
+    "depth_cm": 0.02
+   }
+  ]
+ },
+ "20251213_072344_layout_55474cd0": {
+  "n_objects": 77,
+  "n_pairs_checked": 2926,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_6d2421a4_sofa_4479585e",
+    "type1": "sofa",
+    "id2": "room_6d2421a4_book_f920780f",
+    "type2": "book",
+    "depth_cm": 0.24
+   }
+  ]
+ },
+ "20251213_074231_layout_aa7f97c1": {
+  "n_objects": 53,
+  "n_pairs_checked": 1378,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_075112_layout_3bc94f4b": {
+  "n_objects": 94,
+  "n_pairs_checked": 4371,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_a70fbc71_sideboard_181fe8d6",
+    "type1": "sideboard",
+    "id2": "room_a70fbc71_tome_1_30da646a",
+    "type2": "tome_1",
+    "depth_cm": 0.54
+   },
+   {
+    "id1": "room_a70fbc71_vase_82ff1553",
+    "type1": "vase",
+    "id2": "room_a70fbc71_tome_1_30da646a",
+    "type2": "tome_1",
+    "depth_cm": 0.01
+   },
+   {
+    "id1": "room_a70fbc71_book_244a89c4",
+    "type1": "book",
+    "id2": "room_a70fbc71_volume_3_09234d44",
+    "type2": "volume_3",
+    "depth_cm": 0.07
+   }
+  ]
+ },
+ "20251213_082818_layout_5baf3003": {
+  "n_objects": 85,
+  "n_pairs_checked": 3570,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_b0d6fde7_book_2_8743fabd",
+    "type1": "book_2",
+    "id2": "room_b0d6fde7_pen_9a354b30",
+    "type2": "pen",
+    "depth_cm": 0.12
+   },
+   {
+    "id1": "room_b0d6fde7_pen_9a354b30",
+    "type1": "pen",
+    "id2": "room_b0d6fde7_pen_9a354b30",
+    "type2": "pen",
+    "depth_cm": 0.95
+   }
+  ]
+ },
+ "20251213_084406_layout_76127bc6": {
+  "n_objects": 196,
+  "n_pairs_checked": 19110,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_1f9a9ba7_paintbrushsh_fff9b818",
+    "type1": "paintbrushsh",
+    "id2": "room_1f9a9ba7_shelf_883dbe06",
+    "type2": "shelf",
+    "depth_cm": 0.16
+   },
+   {
+    "id1": "room_1f9a9ba7_paintbrush2_62691c0b",
+    "type1": "paintbrush2",
+    "id2": "room_1f9a9ba7_paintbrush2_d64b75c4",
+    "type2": "paintbrush2",
+    "depth_cm": 0.47
+   }
+  ]
+ },
+ "20251213_090236_layout_7e07a47a": {
+  "n_objects": 88,
+  "n_pairs_checked": 3828,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_090413_layout_d59e4e4b": {
+  "n_objects": 82,
+  "n_pairs_checked": 3321,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_ae07236a_coffeetable_d4f94978",
+    "type1": "coffeetable",
+    "id2": "room_ae07236a_remote_a4da6e3b",
+    "type2": "remote",
+    "depth_cm": 0.03
+   },
+   {
+    "id1": "room_ae07236a_coaster_78703818",
+    "type1": "coaster",
+    "id2": "room_ae07236a_bottle_ce0009b2",
+    "type2": "bottle",
+    "depth_cm": 0.0
+   },
+   {
+    "id1": "room_ae07236a_book_8bc1d7e3",
+    "type1": "book",
+    "id2": "room_ae07236a_book_989221af",
+    "type2": "book",
+    "depth_cm": 0.03
+   }
+  ]
+ },
+ "20251213_091822_layout_aa5742d1": {
+  "n_objects": 66,
+  "n_pairs_checked": 2145,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_4441911f_bed_b943ecf9",
+    "type1": "bed",
+    "id2": "room_4441911f_pillow_1_c566e564",
+    "type2": "pillow_1",
+    "depth_cm": 0.52
+   },
+   {
+    "id1": "room_4441911f_bed_b943ecf9",
+    "type1": "bed",
+    "id2": "room_4441911f_pillow_2_cdfbe578",
+    "type2": "pillow_2",
+    "depth_cm": 0.61
+   },
+   {
+    "id1": "room_4441911f_bed_b943ecf9",
+    "type1": "bed",
+    "id2": "room_4441911f_pillow_1_d056536c",
+    "type2": "pillow_1",
+    "depth_cm": 0.05
+   }
+  ]
+ },
+ "20251213_093923_layout_580ff033": {
+  "n_objects": 134,
+  "n_pairs_checked": 8911,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_9dc7f16b_receptiondesk_22d427cb",
+    "type1": "receptiondesk",
+    "id2": "room_9dc7f16b_bookreception_7d8fd3bf",
+    "type2": "bookreception",
+    "depth_cm": 0.02
+   },
+   {
+    "id1": "room_9dc7f16b_receptiondesk_22d427cb",
+    "type1": "receptiondesk",
+    "id2": "room_9dc7f16b_bookdeskleft_fdb79f5d",
+    "type2": "bookdeskleft",
+    "depth_cm": 0.04
+   },
+   {
+    "id1": "room_9dc7f16b_receptiondesk_22d427cb",
+    "type1": "receptiondesk",
+    "id2": "room_9dc7f16b_bookdesk_2_b52eb96a",
+    "type2": "bookdesk_2",
+    "depth_cm": 0.02
+   },
+   {
+    "id1": "room_9dc7f16b_receptiondesk_22d427cb",
+    "type1": "receptiondesk",
+    "id2": "room_9dc7f16b_bookdesk_4_a18b23ed",
+    "type2": "bookdesk_4",
+    "depth_cm": 0.03
+   },
+   {
+    "id1": "room_9dc7f16b_receptiondesk_22d427cb",
+    "type1": "receptiondesk",
+    "id2": "room_9dc7f16b_book_c02e3602",
+    "type2": "book",
+    "depth_cm": 0.09
+   },
+   {
+    "id1": "room_9dc7f16b_sofa_9e438610",
+    "type1": "sofa",
+    "id2": "room_9dc7f16b_vasesofa_54bd0ca5",
+    "type2": "vasesofa",
+    "depth_cm": 0.15
+   },
+   {
+    "id1": "room_9dc7f16b_sofa_9e438610",
+    "type1": "sofa",
+    "id2": "room_9dc7f16b_booksofa_4999014e",
+    "type2": "booksofa",
+    "depth_cm": 0.04
+   },
+   {
+    "id1": "room_9dc7f16b_pen_849d84b2",
+    "type1": "pen",
+    "id2": "room_9dc7f16b_bookdesk_aa1be209",
+    "type2": "bookdesk",
+    "depth_cm": 0.34
+   }
+  ]
+ },
+ "20251213_095233_layout_f0f198b1": {
+  "n_objects": 35,
+  "n_pairs_checked": 595,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_095556_layout_2f3b586e": {
+  "n_objects": 93,
+  "n_pairs_checked": 4278,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_87dcc356_bookcase_09c93b4c",
+    "type1": "bookcase",
+    "id2": "room_87dcc356_book3_5_7dcd31b3",
+    "type2": "book3_5",
+    "depth_cm": 0.49
+   },
+   {
+    "id1": "room_87dcc356_pillow2_f34cd126",
+    "type1": "pillow2",
+    "id2": "room_87dcc356_pillow_2416eef6",
+    "type2": "pillow",
+    "depth_cm": 1.22
+   },
+   {
+    "id1": "room_87dcc356_lamp2_0f5f3c9f",
+    "type1": "lamp2",
+    "id2": "room_87dcc356_lamp2_0f5f3c9f",
+    "type2": "lamp2",
+    "depth_cm": 1.01
+   },
+   {
+    "id1": "room_87dcc356_lamp2_0f5f3c9f",
+    "type1": "lamp2",
+    "id2": "room_87dcc356_candle2_7202378e",
+    "type2": "candle2",
+    "depth_cm": 0.77
+   },
+   {
+    "id1": "room_87dcc356_book_3396f1f6",
+    "type1": "book",
+    "id2": "room_87dcc356_candle_6d14e6df",
+    "type2": "candle",
+    "depth_cm": 0.65
+   },
+   {
+    "id1": "room_87dcc356_book2_539c526a",
+    "type1": "book2",
+    "id2": "room_87dcc356_book2_539c526a",
+    "type2": "book2",
+    "depth_cm": 0.4
+   },
+   {
+    "id1": "room_87dcc356_candle_6d14e6df",
+    "type1": "candle",
+    "id2": "room_87dcc356_book_3396f1f6",
+    "type2": "book",
+    "depth_cm": 0.61
+   },
+   {
+    "id1": "room_87dcc356_candle_6d14e6df",
+    "type1": "candle",
+    "id2": "room_87dcc356_candle_6d14e6df",
+    "type2": "candle",
+    "depth_cm": 0.33
+   },
+   {
+    "id1": "room_87dcc356_candle_6d14e6df",
+    "type1": "candle",
+    "id2": "room_87dcc356_candle1_e20a2477",
+    "type2": "candle1",
+    "depth_cm": 0.38
+   }
+  ]
+ },
+ "20251213_101034_layout_0c657c62": {
+  "n_objects": 131,
+  "n_pairs_checked": 8515,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_101649_layout_6d095d62": {
+  "n_objects": 130,
+  "n_pairs_checked": 8385,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_dc39f18b_cabinet_27ab8a8a",
+    "type1": "cabinet",
+    "id2": "room_dc39f18b_lamp_dfd322b2",
+    "type2": "lamp",
+    "depth_cm": 0.3
+   },
+   {
+    "id1": "room_dc39f18b_cabinet_27ab8a8a",
+    "type1": "cabinet",
+    "id2": "room_dc39f18b_candlecabinet_076b7e33",
+    "type2": "candlecabinet",
+    "depth_cm": 0.14
+   },
+   {
+    "id1": "room_dc39f18b_cabinet_27ab8a8a",
+    "type1": "cabinet",
+    "id2": "room_dc39f18b_perfumecabinet_ebb65a38",
+    "type2": "perfumecabinet",
+    "depth_cm": 0.15
+   },
+   {
+    "id1": "room_dc39f18b_bookshelf29_1_9e7f7bf8",
+    "type1": "bookshelf29_1",
+    "id2": "room_dc39f18b_shelf_29f943b8",
+    "type2": "shelf",
+    "depth_cm": 0.01
+   }
+  ]
+ },
+ "20251213_103009_layout_299b391b": {
+  "n_objects": 71,
+  "n_pairs_checked": 2485,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_105704_layout_b6e8cdf9": {
+  "n_objects": 88,
+  "n_pairs_checked": 3828,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_66500cb1_bed_700aa04f",
+    "type1": "bed",
+    "id2": "room_66500cb1_pillow_b18708f7",
+    "type2": "pillow",
+    "depth_cm": 0.05
+   },
+   {
+    "id1": "room_66500cb1_diningtable_75dae033",
+    "type1": "diningtable",
+    "id2": "room_66500cb1_cup_5ace0d6b",
+    "type2": "cup",
+    "depth_cm": 0.03
+   },
+   {
+    "id1": "room_66500cb1_diningtable_75dae033",
+    "type1": "diningtable",
+    "id2": "room_66500cb1_cutlery_92e6de5c",
+    "type2": "cutlery",
+    "depth_cm": 0.16
+   },
+   {
+    "id1": "room_66500cb1_diningtable_75dae033",
+    "type1": "diningtable",
+    "id2": "room_66500cb1_plate_4f662530",
+    "type2": "plate",
+    "depth_cm": 0.13
+   },
+   {
+    "id1": "room_66500cb1_diningtable_75dae033",
+    "type1": "diningtable",
+    "id2": "room_66500cb1_cup_0469d9c7",
+    "type2": "cup",
+    "depth_cm": 0.06
+   },
+   {
+    "id1": "room_66500cb1_diningtable_75dae033",
+    "type1": "diningtable",
+    "id2": "room_66500cb1_cutlery_b40a34c9",
+    "type2": "cutlery",
+    "depth_cm": 0.01
+   },
+   {
+    "id1": "room_66500cb1_diningtable_75dae033",
+    "type1": "diningtable",
+    "id2": "room_66500cb1_plate_65d4bd5c",
+    "type2": "plate",
+    "depth_cm": 0.07
+   },
+   {
+    "id1": "room_66500cb1_diningtable_75dae033",
+    "type1": "diningtable",
+    "id2": "room_66500cb1_cup_0efa1a00",
+    "type2": "cup",
+    "depth_cm": 0.1
+   },
+   {
+    "id1": "room_66500cb1_diningtable_75dae033",
+    "type1": "diningtable",
+    "id2": "room_66500cb1_plate_c37d3868",
+    "type2": "plate",
+    "depth_cm": 0.04
+   },
+   {
+    "id1": "room_66500cb1_diningtable_75dae033",
+    "type1": "diningtable",
+    "id2": "room_66500cb1_cup_92e3f5ab",
+    "type2": "cup",
+    "depth_cm": 0.02
+   },
+   {
+    "id1": "room_66500cb1_diningtable_75dae033",
+    "type1": "diningtable",
+    "id2": "room_66500cb1_plate_87aa7366",
+    "type2": "plate",
+    "depth_cm": 0.02
+   },
+   {
+    "id1": "room_66500cb1_diningtable_75dae033",
+    "type1": "diningtable",
+    "id2": "room_66500cb1_cutlery_9c007498",
+    "type2": "cutlery",
+    "depth_cm": 0.07
+   },
+   {
+    "id1": "room_66500cb1_bottle_f27b40c4",
+    "type1": "bottle",
+    "id2": "room_66500cb1_cabinet_50f25705",
+    "type2": "cabinet",
+    "depth_cm": 0.03
+   }
+  ]
+ },
+ "20251213_112335_layout_e3553fe4": {
+  "n_objects": 106,
+  "n_pairs_checked": 5565,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_609a6bc2_desk_3722352a",
+    "type1": "desk",
+    "id2": "room_609a6bc2_mugdesk_52794aa9",
+    "type2": "mugdesk",
+    "depth_cm": 0.21
+   },
+   {
+    "id1": "room_609a6bc2_cabinet_e5ec1550",
+    "type1": "cabinet",
+    "id2": "room_609a6bc2_book1_220ffb6e",
+    "type2": "book1",
+    "depth_cm": 0.07
+   },
+   {
+    "id1": "room_609a6bc2_cabinet_e5ec1550",
+    "type1": "cabinet",
+    "id2": "room_609a6bc2_book1_5eb083a6",
+    "type2": "book1",
+    "depth_cm": 0.42
+   },
+   {
+    "id1": "room_609a6bc2_cabinet_e5ec1550",
+    "type1": "cabinet",
+    "id2": "room_609a6bc2_book1_1_302cb5f1",
+    "type2": "book1_1",
+    "depth_cm": 0.69
+   },
+   {
+    "id1": "room_609a6bc2_cabinet_e5ec1550",
+    "type1": "cabinet",
+    "id2": "room_609a6bc2_clock_bc9fc838",
+    "type2": "clock",
+    "depth_cm": 0.09
+   }
+  ]
+ },
+ "20251213_114549_layout_fbe37513": {
+  "n_objects": 95,
+  "n_pairs_checked": 4465,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_115031_layout_c378e98d": {
+  "n_objects": 27,
+  "n_pairs_checked": 351,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_120304_layout_cecf88bf": {
+  "n_objects": 55,
+  "n_pairs_checked": 1485,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_121655_layout_866356ed": {
+  "n_objects": 58,
+  "n_pairs_checked": 1653,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_122557_layout_70507ad7": {
+  "n_objects": 62,
+  "n_pairs_checked": 1891,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_123655_layout_2088cea1": {
+  "n_objects": 22,
+  "n_pairs_checked": 231,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_123747_layout_2d89d0a5": {
+  "n_objects": 59,
+  "n_pairs_checked": 1711,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_124100_layout_1d369c85": {
+  "n_objects": 24,
+  "n_pairs_checked": 276,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_131120_layout_cb2f3507": {
+  "n_objects": 28,
+  "n_pairs_checked": 378,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_131747_layout_c9a6b293": {
+  "n_objects": 29,
+  "n_pairs_checked": 406,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_ff4c3abb_plant_8c04e1bd",
+    "type1": "plant",
+    "id2": "room_ff4c3abb_toolrack_a915e5ad",
+    "type2": "toolrack",
+    "depth_cm": 0.53
+   }
+  ]
+ },
+ "20251213_132415_layout_17cc6eba": {
+  "n_objects": 43,
+  "n_pairs_checked": 903,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_140906_layout_1e670659": {
+  "n_objects": 51,
+  "n_pairs_checked": 1275,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_81471a07_counterbook_2_329b0edd",
+    "type1": "counterbook_2",
+    "id2": "room_81471a07_book1_3_b376701b",
+    "type2": "book1_3",
+    "depth_cm": 0.02
+   }
+  ]
+ },
+ "20251213_145710_layout_655c5f0e": {
+  "n_objects": 40,
+  "n_pairs_checked": 780,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_151630_layout_b3df9964": {
+  "n_objects": 8,
+  "n_pairs_checked": 28,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_151646_layout_be90e691": {
+  "n_objects": 55,
+  "n_pairs_checked": 1485,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_c53de3dd_bed_7ae1271c",
+    "type1": "bed",
+    "id2": "room_c53de3dd_pillow_65407de5",
+    "type2": "pillow",
+    "depth_cm": 0.03
+   }
+  ]
+ },
+ "20251213_152802_layout_d35b0b30": {
+  "n_objects": 77,
+  "n_pairs_checked": 2926,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_153929_layout_edf8748d": {
+  "n_objects": 42,
+  "n_pairs_checked": 861,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_153933_layout_50ffb500": {
+  "n_objects": 72,
+  "n_pairs_checked": 2556,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_154628_layout_f4ec755b": {
+  "n_objects": 69,
+  "n_pairs_checked": 2346,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_155039_layout_1211c8c8": {
+  "n_objects": 14,
+  "n_pairs_checked": 91,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_155312_layout_bd450011": {
+  "n_objects": 33,
+  "n_pairs_checked": 528,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_155559_layout_004c0c9d": {
+  "n_objects": 29,
+  "n_pairs_checked": 406,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_155604_layout_17ebeef4": {
+  "n_objects": 28,
+  "n_pairs_checked": 378,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_160703_layout_b5bad624": {
+  "n_objects": 90,
+  "n_pairs_checked": 4005,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_355d203e_pen2_eefa437e",
+    "type1": "pen2",
+    "id2": "room_355d203e_shelf_40e56cae",
+    "type2": "shelf",
+    "depth_cm": 0.04
+   }
+  ]
+ },
+ "20251213_160730_layout_dc7bbcac": {
+  "n_objects": 72,
+  "n_pairs_checked": 2556,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_161119_layout_96bc81f5": {
+  "n_objects": 7,
+  "n_pairs_checked": 21,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_161219_layout_09367224": {
+  "n_objects": 44,
+  "n_pairs_checked": 946,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_161242_layout_25696e7c": {
+  "n_objects": 46,
+  "n_pairs_checked": 1035,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_139a1ea0_vanity_46544570",
+    "type1": "vanity",
+    "id2": "room_139a1ea0_picture_4d83f718",
+    "type2": "picture",
+    "depth_cm": 0.11
+   }
+  ]
+ },
+ "20251213_162119_layout_c66186b8": {
+  "n_objects": 59,
+  "n_pairs_checked": 1711,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_162340_layout_4fa6d82b": {
+  "n_objects": 42,
+  "n_pairs_checked": 861,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_162433_layout_f662780f": {
+  "n_objects": 88,
+  "n_pairs_checked": 3828,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_164012_layout_77d7a5fa": {
+  "n_objects": 49,
+  "n_pairs_checked": 1176,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_164127_layout_298cbeb9": {
+  "n_objects": 56,
+  "n_pairs_checked": 1540,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_164214_layout_1f8e3b8b": {
+  "n_objects": 94,
+  "n_pairs_checked": 4371,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_164416_layout_6f8888e8": {
+  "n_objects": 23,
+  "n_pairs_checked": 253,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_39f29276_organizer_bdca6d7d",
+    "type1": "organizer",
+    "id2": "room_39f29276_candle_fc231c59",
+    "type2": "candle",
+    "depth_cm": 0.18
+   },
+   {
+    "id1": "room_39f29276_organizer_bdca6d7d",
+    "type1": "organizer",
+    "id2": "room_39f29276_picturebook_1_aa1a8d6a",
+    "type2": "picturebook_1",
+    "depth_cm": 0.15
+   },
+   {
+    "id1": "room_39f29276_textileorganizer_8a221162",
+    "type1": "textileorganizer",
+    "id2": "room_39f29276_worntextilebook_2_6c4de71d",
+    "type2": "worntextilebook_2",
+    "depth_cm": 0.27
+   }
+  ]
+ },
+ "20251213_164555_layout_97479b39": {
+  "n_objects": 31,
+  "n_pairs_checked": 465,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_164727_layout_f78f9469": {
+  "n_objects": 97,
+  "n_pairs_checked": 4656,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_164805_layout_f854c264": {
+  "n_objects": 51,
+  "n_pairs_checked": 1275,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_165029_layout_a654087f": {
+  "n_objects": 48,
+  "n_pairs_checked": 1128,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_165107_layout_ca64db98": {
+  "n_objects": 70,
+  "n_pairs_checked": 2415,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_eca73199_shelf_f805fac6",
+    "type1": "shelf",
+    "id2": "room_eca73199_bookshelf_3_181347d9",
+    "type2": "bookshelf_3",
+    "depth_cm": 1.53
+   }
+  ]
+ },
+ "20251213_165252_layout_234c5cb0": {
+  "n_objects": 106,
+  "n_pairs_checked": 5565,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_2fbeed70_tome_7e8e29a2",
+    "type1": "tome",
+    "id2": "room_2fbeed70_bookshelf_fcb6fb91",
+    "type2": "bookshelf",
+    "depth_cm": 0.02
+   },
+   {
+    "id1": "room_2fbeed70_book2_b0b876c6",
+    "type1": "book2",
+    "id2": "room_2fbeed70_book2_40b8ca07",
+    "type2": "book2",
+    "depth_cm": 0.09
+   }
+  ]
+ },
+ "20251213_165330_layout_bb29ea65": {
+  "n_objects": 104,
+  "n_pairs_checked": 5356,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_a40a5ca4_cabinet_35640cb3",
+    "type1": "cabinet",
+    "id2": "room_a40a5ca4_hairproduct_cabinet1_8735ef85",
+    "type2": "hairproduct_cabinet1",
+    "depth_cm": 0.26
+   },
+   {
+    "id1": "room_a40a5ca4_cabinet_35640cb3",
+    "type1": "cabinet",
+    "id2": "room_a40a5ca4_hairproduct_cabinet1_70cc33ed",
+    "type2": "hairproduct_cabinet1",
+    "depth_cm": 0.47
+   },
+   {
+    "id1": "room_a40a5ca4_cabinet_35640cb3",
+    "type1": "cabinet",
+    "id2": "room_a40a5ca4_hairproduct_cabinet1_4da1866a",
+    "type2": "hairproduct_cabinet1",
+    "depth_cm": 0.81
+   }
+  ]
+ },
+ "20251213_170153_layout_a5ac58b7": {
+  "n_objects": 65,
+  "n_pairs_checked": 2080,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_170402_layout_c199ab85": {
+  "n_objects": 97,
+  "n_pairs_checked": 4656,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_0386d413_controldeviceconsole6d8a1721_1af44d52",
+    "type1": "controldeviceconsole6d8a1721",
+    "id2": "room_0386d413_controldeviceconsole6d8a1721_1af44d52",
+    "type2": "controldeviceconsole6d8a1721",
+    "depth_cm": 2.36
+   }
+  ]
+ },
+ "20251213_170504_layout_da70f986": {
+  "n_objects": 38,
+  "n_pairs_checked": 703,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_170634_layout_dc7ff134": {
+  "n_objects": 45,
+  "n_pairs_checked": 990,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_a321e682_desk_179c54cb",
+    "type1": "desk",
+    "id2": "room_a321e682_notebook_6167d758",
+    "type2": "notebook",
+    "depth_cm": 0.03
+   },
+   {
+    "id1": "room_a321e682_bookshelf_76683440",
+    "type1": "bookshelf",
+    "id2": "room_a321e682_bookshelfbook_8_77421f4e",
+    "type2": "bookshelfbook_8",
+    "depth_cm": 0.39
+   }
+  ]
+ },
+ "20251213_171143_layout_6d0aebd3": {
+  "n_objects": 96,
+  "n_pairs_checked": 4560,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_4b0802cc_toy_shelf1_451a33ca",
+    "type1": "toy_shelf1",
+    "id2": "room_4b0802cc_shelf_d9c74d7c",
+    "type2": "shelf",
+    "depth_cm": 2.89
+   }
+  ]
+ },
+ "20251213_171244_layout_eb5233d3": {
+  "n_objects": 154,
+  "n_pairs_checked": 11781,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_171403_layout_26384448": {
+  "n_objects": 83,
+  "n_pairs_checked": 3403,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_171415_layout_f1f624c7": {
+  "n_objects": 88,
+  "n_pairs_checked": 3828,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_171448_layout_a48d77e9": {
+  "n_objects": 172,
+  "n_pairs_checked": 14706,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_3b13b2a8_teacherdesk_d2442ec9",
+    "type1": "teacherdesk",
+    "id2": "room_3b13b2a8_penteacherdesk_754d8084",
+    "type2": "penteacherdesk",
+    "depth_cm": 0.01
+   }
+  ]
+ },
+ "20251213_171523_layout_04a30748": {
+  "n_objects": 73,
+  "n_pairs_checked": 2628,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_73af6218_dresser_4689fec3",
+    "type1": "dresser",
+    "id2": "room_73af6218_vase_2317ca41",
+    "type2": "vase",
+    "depth_cm": 0.18
+   },
+   {
+    "id1": "room_73af6218_dresser_4689fec3",
+    "type1": "dresser",
+    "id2": "room_73af6218_vase_cbb34905",
+    "type2": "vase",
+    "depth_cm": 0.19
+   },
+   {
+    "id1": "room_73af6218_dresser_4689fec3",
+    "type1": "dresser",
+    "id2": "room_73af6218_lamp_81b45877",
+    "type2": "lamp",
+    "depth_cm": 0.38
+   },
+   {
+    "id1": "room_73af6218_dresser_4689fec3",
+    "type1": "dresser",
+    "id2": "room_73af6218_dresserbook_2725b47c",
+    "type2": "dresserbook",
+    "depth_cm": 0.16
+   },
+   {
+    "id1": "room_73af6218_dresser_4689fec3",
+    "type1": "dresser",
+    "id2": "room_73af6218_dresservase_2_81ba7856",
+    "type2": "dresservase_2",
+    "depth_cm": 0.27
+   },
+   {
+    "id1": "room_73af6218_dresser_4689fec3",
+    "type1": "dresser",
+    "id2": "room_73af6218_bookdresser_1_9357743a",
+    "type2": "bookdresser_1",
+    "depth_cm": 0.07
+   },
+   {
+    "id1": "room_73af6218_vase_2317ca41",
+    "type1": "vase",
+    "id2": "room_73af6218_bookdresser_1_9357743a",
+    "type2": "bookdresser_1",
+    "depth_cm": 0.73
+   },
+   {
+    "id1": "room_73af6218_nightstand304cbook_39f59bbe",
+    "type1": "nightstand304cbook",
+    "id2": "room_73af6218_nightstand304cbook_9aa9b5f0",
+    "type2": "nightstand304cbook",
+    "depth_cm": 0.14
+   }
+  ]
+ },
+ "20251213_171912_layout_fce4350f": {
+  "n_objects": 63,
+  "n_pairs_checked": 1953,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_172548_layout_edf26267": {
+  "n_objects": 142,
+  "n_pairs_checked": 10011,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_174055_layout_e4ea2bcd": {
+  "n_objects": 93,
+  "n_pairs_checked": 4278,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_3a21b2f6_tool_ddb045bc",
+    "type1": "tool",
+    "id2": "room_3a21b2f6_tool_ff0c7daf",
+    "type2": "tool",
+    "depth_cm": 0.78
+   }
+  ]
+ },
+ "20251213_174325_layout_866e2943": {
+  "n_objects": 64,
+  "n_pairs_checked": 2016,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_8786a4d5_sofa_9d511972",
+    "type1": "sofa",
+    "id2": "room_8786a4d5_volume_dda270fe",
+    "type2": "volume",
+    "depth_cm": 0.26
+   },
+   {
+    "id1": "room_8786a4d5_pillow_cec1519d",
+    "type1": "pillow",
+    "id2": "room_8786a4d5_cushion_04ac3529",
+    "type2": "cushion",
+    "depth_cm": 0.0
+   },
+   {
+    "id1": "room_8786a4d5_volume_962185e5",
+    "type1": "volume",
+    "id2": "room_8786a4d5_cushion_04ac3529",
+    "type2": "cushion",
+    "depth_cm": 0.16
+   }
+  ]
+ },
+ "20251213_174523_layout_c67a153b": {
+  "n_objects": 57,
+  "n_pairs_checked": 1596,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_ef55ba5f_storagerack_218631d7",
+    "type1": "storagerack",
+    "id2": "room_ef55ba5f_controllerrack2_79e18f8c",
+    "type2": "controllerrack2",
+    "depth_cm": 0.08
+   },
+   {
+    "id1": "room_ef55ba5f_monitor_71cf5814",
+    "type1": "monitor",
+    "id2": "room_ef55ba5f_monitor_d0aff5af",
+    "type2": "monitor",
+    "depth_cm": 0.36
+   }
+  ]
+ },
+ "20251213_174808_layout_f1d9ad43": {
+  "n_objects": 55,
+  "n_pairs_checked": 1485,
+  "confirmed_interpenetrating_pairs": []
+ },
+ "20251213_175049_layout_ca295e6b": {
+  "n_objects": 80,
+  "n_pairs_checked": 3160,
+  "confirmed_interpenetrating_pairs": [
+   {
+    "id1": "room_85e207fa_desk_1ebafffa",
+    "type1": "desk",
+    "id2": "room_85e207fa_pen_87706eec",
+    "type2": "pen",
+    "depth_cm": 0.04
+   },
+   {
+    "id1": "room_85e207fa_desk_1ebafffa",
+    "type1": "desk",
+    "id2": "room_85e207fa_book_c731a39d",
+    "type2": "book",
+    "depth_cm": 0.02
+   }
+  ]
+ }
+}
