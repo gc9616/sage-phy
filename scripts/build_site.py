@@ -117,6 +117,7 @@ html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
  <a href="#instab">Instability</a>
  <a href="#mass">Mass &amp; friction</a>
  <a href="#arm">The arm</a>
+ <a href="wall.html">53-scene wall</a>
 </div></div>
 
 <div class="wrap">
@@ -241,6 +242,7 @@ html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 </table>
 <p>Not a wholesale explosion — the typical object holds (median ~0); a meaningful interpenetrating minority destabilizes, exactly as the flag predicts.</p>
 <img src="{I['g_settle']}" alt="scene settling" style="max-width:460px"><p class="cap">A scene settling once the pinning is removed — objects held only by frozen physics shift and fall.</p>
+<p>See it across the corpus: <b><a href="wall.html">the 53-scene instability wall</a></b> — each scene settled under real physics, SAGE's full set vs the critic-culled set, side by side.</p>
 {data("isaac_instability_summary.json", "isaac_instability_per_object.csv", "isaac_instability_per_scene.csv")}
 
 <h2 id="mass"><span class="n">06</span>Mass &amp; friction</h2>

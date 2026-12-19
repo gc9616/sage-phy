@@ -27,3 +27,4 @@
 
 # GitHub Pages site must NOT be LFS (Pages does not serve LFS files)
 /index.html -filter -diff -merge text
+/wall.html -filter -diff -merge text
