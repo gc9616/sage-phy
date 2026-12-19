@@ -91,7 +91,7 @@ def find_pair(objs, prefer_type):
 
 
 def build(layout, config, cull_ids, bottom, top, shift, centroid, declutter_r, table_id,
-          exempt_arm_collision=False, visual_clutter=False):
+          exempt_arm_collision=False, visual_clutter=False, target_rgba=None):
     objs = [o for r in layout["rooms"] for o in r["objects"]]
     cull_ids = set(cull_ids)
     bodies = []
@@ -130,7 +130,11 @@ def build(layout, config, cull_ids, bottom, top, shift, centroid, declutter_r, t
         p = o["position"]
         x, y, z = p["x"] + shift[0], p["y"] + shift[1], p["z"] + shift[2]
         q = sage_quat(o)
-        rgba = "0.3 0.68 0.46 1" if o["id"] in (bottom_id, top_id) else "0.62 0.58 0.52 1"
+        is_tgt = o["id"] in (bottom_id, top_id)
+        # target_rgba (e.g. "... 0" for alpha 0) lets a caller hide the reference pair in renders
+        # without changing physics -- used by the slot env, whose real manipuland is a separate body.
+        rgba = (target_rgba if (is_tgt and target_rgba) else
+                ("0.3 0.68 0.46 1" if is_tgt else "0.62 0.58 0.52 1"))
         # only the TOP (carried/placed) target object gets a cylinder collision shape, and only
         # when its footprint is near-square (plausibly round in reality). Two independently-placed
         # real objects almost never share the same yaw (confirmed directly: two pill bottles

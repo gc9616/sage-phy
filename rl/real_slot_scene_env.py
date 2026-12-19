@@ -95,7 +95,7 @@ SPAWN_X = 0.47
 
 class RealSlotSceneEnv(gym.Env):
     def __init__(self, physics="grounded", max_steps=650, seed=0, declutter_r=0.8,
-                 render_clutter=False):
+                 render_clutter=False, hide_ref=False):
         self.physics, self.max_steps = physics, max_steps
         self.rng = np.random.default_rng(seed)
 
@@ -127,7 +127,8 @@ class RealSlotSceneEnv(gym.Env):
                       and o["position"]["z"] > ttop - 0.1]
         xml = build(layout, "fixed", cull_table, bottom, top,
                     shift, real_xy, declutter_r, table_id, exempt_arm_collision=True,
-                    visual_clutter=render_clutter)
+                    visual_clutter=render_clutter,
+                    target_rgba=("0.3 0.68 0.46 0" if hide_ref else None))
 
         bx = BASE_XY[0]
         # two TALL stacks of books flanking the gap -- each a few upright books of different sizes
