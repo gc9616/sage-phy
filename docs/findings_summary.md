@@ -179,6 +179,34 @@ to learn from. Translation tasks are unaffected → the deficit is rotation-spec
 `slotscene_summary.json` (in-scene), `rotation_achieved_per_seed.csv` + `physics_micro_summary.json`
 (rotation), all in `results/report_data/`.
 
+### D.1 Ablation — the velocity cap's effect is TRAINING-METHOD specific
+The cap hurts different training methods through different channels. Shown on **stacking, a pure
+translation task** (no rotation), so any degradation is the *linear* cap + damping, not the angular
+cap. Figure: `results/report_data/stack_training_curves.png`; data: `stack_training_curves.csv`.
+
+| training method | channel the cap attacks | stacking (translation) outcome under SAGE |
+|---|---|---|
+| **PPO (reinforcement learning)** | the **reward signal** — capped/damped objects barely respond, so the reward gradient is starved | **degraded**: reward never crosses 0 (plateaus ≈ −2 vs grounded's **+2.9**); success ceiling **18/20 at 1.2 M steps, noisy** (bounces 11–18) and never reaches 20, vs grounded **20/20 by 750 k, stable** |
+| **BC (imitation)** | **demo availability** — cloning a scripted expert needs no reward | **unaffected for translation**: loss converges under both; stacking BC **20/20 under both physics** |
+
+So for *translation*, RL is hurt (reward starved) but BC is not (it just clones demos). For
+*rotation* (slotting, §C), **both** methods fail under SAGE — BC too, but for a different reason: the
+scripted expert itself only clears 2/20 under the cap, so there are **no successful demos to clone**
+(in-scene BC 0/20). Net framing: **the angular cap makes rotation physically impossible for any
+method; the linear cap additionally starves the RL reward signal even on translation, while BC stays
+robust on translation and fails on rotation only because the expert can't demonstrate it.**
+
+**Caveats (state in the report):** the PPO curves are **single-run** curriculum logs (one seed per
+condition) — a large, consistent gap, not a variance-controlled n=3 result. The BC panel is
+**imitation loss (MSE), not reward** — BC has no reward signal; the point is that it converges under
+both. Both panels are the *stacking* (translation) task.
+
+**Data:** `results/report_data/stack_training_curves.{png,csv}` (PPO reward + BC loss, grounded vs
+sage); raw logs `results/curriculum_stageA_stack_{grounded,sage}.log` and
+`results/bc_stack_{grounded,sage}.log` (git-ignored, on-disk). BC forward-rollout media in git:
+`results/slotscene_rebuild/seed9000{,_sage}.gif`+`_strip.png`, `policy_fullscene_grounded.gif`
+(slotting); stacking BC rollout embedded in `results/web/bc_stack.html`.
+
 ## E. The rubber-banding / contact question (IMPORTANT caveat for the report)
 Investigated rigorously (position + tilt + interpenetration + per-step velocity traced):
 
