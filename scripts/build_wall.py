@@ -45,7 +45,7 @@ html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
  *{{box-sizing:border-box}} body{{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}}
  .bar{{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}}
  .bar .in{{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:11px 22px}}
- .bar .brand{{font-weight:700;margin-right:auto}} .bar a{{color:var(--mut);text-decoration:none;font-size:14px;padding:4px 2px}} .bar a:hover{{color:var(--accent)}}
+ .bar .brand{{font-weight:700;margin-right:auto}} .bar a{{color:var(--mut);text-decoration:none;font-size:14px;padding:4px 2px}} .bar a:hover{{color:var(--accent)}} .bar a.on{{color:var(--ink);font-weight:600}}
  header{{max-width:1000px;margin:0 auto;padding:34px 22px 6px}}
  h1{{font-size:27px;margin:0 0 8px;letter-spacing:-.4px}}
  .sub{{color:var(--mut);font-size:14px;margin:0 0 14px}}
@@ -59,8 +59,9 @@ html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 </style></head><body>
 <div class="bar"><div class="in">
  <span class="brand">Grounding SAGE's Physics</span>
- <a href="index.html">← Findings</a>
- <a href="index.html#instab">Instability numbers</a>
+ <a href="index.html">Findings</a>
+ <a href="wall.html" class="on">53-scene wall</a>
+ <a href="https://github.com/gc9616/sage-phy/blob/main/docs/findings_summary.md">Full report</a>
 </div></div>
 <header>
  <h1>Instability wall — {len(paths)} scenes under real physics</h1>

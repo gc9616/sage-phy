@@ -85,7 +85,7 @@ html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
  .bar .wrap{{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:11px 22px}}
  .bar .brand{{font-weight:700;margin-right:auto}}
  .bar a{{color:var(--mut);text-decoration:none;font-size:14px;padding:4px 2px}}
- .bar a:hover{{color:var(--accent)}}
+ .bar a:hover{{color:var(--accent)}} .bar a.on{{color:var(--ink);font-weight:600}}
  header{{padding:54px 0 34px}}
  h1{{font-size:34px;margin:0 0 10px;letter-spacing:-.5px}}
  .sub{{font-size:18px;color:var(--mut);max-width:770px;margin:0 0 26px}}
@@ -110,14 +110,9 @@ html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 
 <div class="bar"><div class="wrap">
  <span class="brand">Grounding SAGE's Physics</span>
- <a href="#audit">Audit</a>
- <a href="#cap">The cap</a>
- <a href="#manip">Manipulation</a>
- <a href="#train">Training</a>
- <a href="#instab">Instability</a>
- <a href="#mass">Mass &amp; friction</a>
- <a href="#arm">The arm</a>
+ <a href="index.html" class="on">Findings</a>
  <a href="wall.html">53-scene wall</a>
+ <a href="{GH}/docs/findings_summary.md">Full report</a>
 </div></div>
 
 <div class="wrap">
