@@ -1,0 +1,53 @@
+room_type,n_scenes,n_objects,pct_overlap,pct_embedded,pct_usable
+laundromat,1,56,23.2,16.1,14.3
+studio office,1,69,36.2,26.1,13.0
+restaurant,1,33,0.0,0.0,12.1
+buffet restaurant,1,117,46.2,0.0,12.0
+conference room,3,177,35.6,9.6,6.8
+pantry,1,45,35.6,8.9,6.7
+classroom,9,731,25.6,24.8,6.3
+bakery,3,195,43.1,14.4,6.2
+waiting room,2,132,32.6,10.6,6.1
+teen bedroom,1,52,48.1,40.4,5.8
+walk in closet,1,37,35.1,56.8,5.4
+bookstore,1,39,33.3,30.8,5.1
+shoe store,1,83,45.8,30.1,4.8
+video rental store,1,52,38.5,44.2,3.8
+game room,4,272,60.3,36.0,3.7
+living room,14,907,43.0,22.8,3.6
+master bedroom,17,929,45.0,21.7,3.6
+storage warehouse,1,86,24.4,50.0,3.5
+jewelry store,1,95,40.0,42.1,3.2
+residential kitchen,2,130,44.6,13.1,3.1
+dining room,14,848,44.3,16.3,2.7
+hospital room,6,346,48.0,25.1,2.6
+lobby,6,400,43.2,16.2,2.5
+tv studio,3,157,38.2,17.2,2.5
+garage,6,339,29.5,27.7,2.4
+hair salon,3,296,61.1,48.0,2.4
+fast food restaurant,1,84,40.5,14.3,2.4
+prison cell,3,222,37.4,31.5,2.3
+office,8,392,42.3,25.8,2.0
+greenhouse,1,109,29.4,0.0,1.8
+art studio,2,251,67.3,45.0,1.6
+restaurant dining area,12,827,49.8,10.2,1.6
+hospital patient room,3,123,40.7,24.4,1.6
+operating room,2,136,18.4,5.9,1.5
+grocery store,8,665,27.5,19.7,1.4
+dentist office,1,75,24.0,30.7,1.3
+library,3,224,32.6,30.4,1.3
+kitchen,24,1513,55.8,23.3,1.2
+clothing store,4,326,30.7,36.2,1.2
+corridor,7,225,22.7,12.4,0.9
+commercial kitchen,3,265,49.8,10.6,0.8
+nursery,5,173,39.3,28.3,0.6
+warehouse,4,271,32.8,28.8,0.4
+wine cellar,3,268,55.2,40.3,0.4
+bathroom,13,521,51.8,39.3,0.0
+music recording studio,1,105,33.3,5.7,0.0
+locker room,2,80,61.2,50.0,0.0
+museum hall,2,47,27.7,29.8,0.0
+toy store,2,102,50.0,30.4,0.0
+gym fitness center,2,175,40.0,18.3,0.0
+children's room,1,46,39.1,50.0,0.0
+bar pub,1,121,28.1,12.4,0.0

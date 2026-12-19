@@ -1,0 +1,15 @@
+physics,shove_m_s,max_tilt_deg,toppled_over_45deg
+grounded,0.4,5.7,0
+sage,0.4,0.0,0
+grounded,0.6,76.7,1
+sage,0.6,0.0,0
+grounded,0.8,92.9,1
+sage,0.8,0.0,0
+grounded,1.0,93.1,1
+sage,1.0,0.0,0
+grounded,1.2,93.2,1
+sage,1.2,0.0,0
+grounded,1.5,93.7,1
+sage,1.5,0.0,0
+grounded,2.0,92.7,1
+sage,2.0,0.0,0

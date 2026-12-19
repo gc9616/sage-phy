@@ -3,19 +3,45 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .venv/
+.venv-rl/
 venv/
 
 # Large or generated data stays out of git
 data/abo/
 data/sage/
 data/layouts_grounded/
-results/
 *.usd
 *.usda
 *.usdc
 *.glb
 *.ply
 *.json.gz
+
+# results/ is ignored by default, but the report-critical data + curated figures are kept
+results/*
+!results/report_data/
+!results/report_figures_isaac/
+# within kept dirs, drop temp/backup/log scratch
+results/report_data/_*
+results/report_data/*6scene_backup*
+# a few named render figures for the report (everything else in slotscene_rebuild is scratch)
+!results/slotscene_rebuild/
+results/slotscene_rebuild/*
+!results/slotscene_rebuild/seed9000_strip.png
+!results/slotscene_rebuild/seed9000.gif
+!results/slotscene_rebuild/seed9000_sage_strip.png
+!results/slotscene_rebuild/seed9000_sage.gif
+!results/slotscene_rebuild/policy_fullscene_grounded_strip.png
+!results/slotscene_rebuild/policy_fullscene_grounded.gif
+!results/slotscene_rebuild/expert_rollout.gif
+
+# scratch / regenerated / editor junk — never commit
+scratch_*.py
+MUJOCO_LOG.TXT
+*.bak
+*.log
+rl/franka/_*_tmp.xml
+rl/franka/*_tmp.xml
 
 # Keep small hand-built tables
 !data/*.csv

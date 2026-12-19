@@ -1,0 +1,10 @@
+{
+ "rotation_achieved_deg_mean": {
+  "grounded": 47.8,
+  "sage": 1.2
+ },
+ "bottom_jar_slide_cm_mean": {
+  "grounded": 1.6,
+  "sage": 7.7
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "n_scenes": 32,
+ "scenes_with_explosion": 30,
+ "interpenetrating": {
+  "n": 1277,
+  "mean_disp_cm": 51.14,
+  "median_disp_cm": 6.99,
+  "frac_over_10cm": 0.47
+ },
+ "clean": {
+  "n": 339,
+  "mean_disp_cm": 4.22,
+  "median_disp_cm": 0.03,
+  "frac_over_10cm": 0.041
+ }
+}

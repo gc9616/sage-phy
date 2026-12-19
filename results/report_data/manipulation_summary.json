@@ -1,0 +1,50 @@
+{
+ "stack_grounded_expert": {
+  "placed": 20,
+  "n": 20,
+  "success_rate": "20/20",
+  "mean_yaw_err_deg": null
+ },
+ "stack_grounded_bc": {
+  "placed": 20,
+  "n": 20,
+  "success_rate": "20/20",
+  "mean_yaw_err_deg": null
+ },
+ "stack_sage_expert": {
+  "placed": 20,
+  "n": 20,
+  "success_rate": "20/20",
+  "mean_yaw_err_deg": null
+ },
+ "stack_sage_bc": {
+  "placed": 20,
+  "n": 20,
+  "success_rate": "20/20",
+  "mean_yaw_err_deg": null
+ },
+ "slot_grounded_expert": {
+  "placed": 17,
+  "n": 20,
+  "success_rate": "17/20",
+  "mean_yaw_err_deg": 1.7
+ },
+ "slot_grounded_bc": {
+  "placed": 12,
+  "n": 20,
+  "success_rate": "12/20",
+  "mean_yaw_err_deg": 6.5
+ },
+ "slot_sage_expert": {
+  "placed": 1,
+  "n": 20,
+  "success_rate": "1/20",
+  "mean_yaw_err_deg": 38.6
+ },
+ "slot_sage_bc": {
+  "placed": 1,
+  "n": 20,
+  "success_rate": "1/20",
+  "mean_yaw_err_deg": 29.9
+ }
+}

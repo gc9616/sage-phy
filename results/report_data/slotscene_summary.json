@@ -1,0 +1,26 @@
+{
+ "slotscene_grounded_expert": {
+  "placed": 19,
+  "n": 20,
+  "success_rate": "19/20",
+  "mean_yaw_err_deg": 3.9
+ },
+ "slotscene_grounded_bc": {
+  "placed": 19,
+  "n": 20,
+  "success_rate": "19/20",
+  "mean_yaw_err_deg": 4.2
+ },
+ "slotscene_sage_expert": {
+  "placed": 2,
+  "n": 20,
+  "success_rate": "2/20",
+  "mean_yaw_err_deg": 29.7
+ },
+ "slotscene_sage_bc": {
+  "placed": 0,
+  "n": 20,
+  "success_rate": "0/20",
+  "mean_yaw_err_deg": 30.3
+ }
+}
