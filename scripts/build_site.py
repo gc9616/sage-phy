@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RD = ROOT / "results" / "report_data"
 FIG = ROOT / "results" / "report_figures_isaac"
 REB = ROOT / "results" / "slotscene_rebuild"
-OUT = ROOT / "docs" / "index.html"
+OUT = ROOT / "index.html"
 
 
 def b64_png(p):
